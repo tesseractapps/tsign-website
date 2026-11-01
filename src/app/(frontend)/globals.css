@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Design tokens: the T-Sign brand colours (navy #0B2D5B, blue #2D8CFF, sky #6ED1FF, light blue
+   #E8F3FF, lavender #DCC9FF, blush #FFD6E7) on the tesseractapps.com.au layout language. */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Buttons and links: the brand blue's hue, darkened so white text passes 4.5:1 (4.8:1). */
+  --color-primary: #1b6fe0;
+  --color-primary-600: #155bc0;
+  --color-primary-50: #e8f3ff;
+  --color-primary-100: #d4e8ff;
+  /* The brand blue itself. Icons, glows, gradients and large accents only: white text on it is
+     3.3:1, too low for buttons or small text. */
+  --color-brand: #2d8cff;
+  --color-navy: #0b2d5b;
+  --color-navy-700: #163f78;
+  --color-navy-950: #061a38;
+  /* Light blue for accents on navy surfaces (7.9:1 on navy). */
+  --color-sky: #6ed1ff;
+  /* Lavender (the second mascot): soft washes and gradients, never text. */
+  --color-lavender: #dcc9ff;
+  --color-lavender-50: #f6f1ff;
+  --color-lavender-100: #ede3ff;
+  /* Blush: small highlights only (badges). */
+  --color-blush: #ffd6e7;
+  --color-body: #4d525f;
+  --color-muted: #64748b;
+  --color-accent: #e0302a;
+  --color-success: #10b981;
+  --color-surface: #f7faff;
+  --color-line: #e3e9f2;
+  --color-line-strong: #cbd5e1;
+
+  --shadow-card: 0 2px 12px #0b2d5b0f;
+  --shadow-card-hover: 0 8px 32px #0b2d5b14;
+  --shadow-cta: 0 4px 16px #1b6fe04d;
+  --shadow-float: 0 6px 24px #0b2d5b1c;
+  --shadow-glass: 0 10px 40px #0b2d5b0f, inset 0 1px 0 #ffffffcc;
+
+  --radius-card: 14px;
+  --radius-glass: 20px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-fade-up: fade-up 0.8s var(--ease-out-soft) both;
+  --animate-sign: sign 2.4s ease-out 0.6s forwards;
+
+  @keyframes sign {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white font-sans text-body;
+  }
+
+  a,
+  button,
+  summary,
+  [role='tab'] {
+    touch-action: manipulation;
+  }
+
+  /* Tailwind v4 leaves buttons on the default cursor. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  /* One stroke weight for every icon. */
+  svg.lucide {
+    stroke-width: 1.75;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-navy tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-2 md:py-8;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.14em] text-primary uppercase;
+  }
+
+  /* A soft sky, light blue into lavender. Add `.fade-in-top` where it follows a section that ends
+     in white (the home hero), so the two blend instead of meeting at a line. */
+  .bg-airy {
+    background:
+      var(--fade-top, linear-gradient(transparent, transparent)),
+      radial-gradient(60% 70% at 100% 20%, rgb(220 201 255 / 0.45), transparent 70%),
+      linear-gradient(160deg, #f2f8ff, #eef5ff 55%, #f5f1ff);
+  }
+
+  .fade-in-top {
+    --fade-top: linear-gradient(180deg, #fff, rgb(255 255 255 / 0) 140px);
+  }
+
+  /* The home hero: a brighter sky with blue and lavender glows, fading to white at the bottom so
+     the next section starts cleanly. */
+  .bg-sky {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0) calc(100% - 160px), #fff),
+      radial-gradient(45% 55% at 15% 10%, rgb(110 209 255 / 0.28), transparent 70%),
+      radial-gradient(50% 60% at 88% 18%, rgb(220 201 255 / 0.6), transparent 70%),
+      radial-gradient(70% 40% at 50% 80%, rgb(45 140 255 / 0.1), transparent 70%),
+      linear-gradient(180deg, #eaf4ff, #f3efff 60%, #fff);
+  }
+
+  /* Inner-page hero: the navy gradient with soft brand-blue and lavender glows. */
+  .bg-navy-hero {
+    background:
+      radial-gradient(ellipse at 75% 40%, rgb(45 140 255 / 0.22), transparent 65%),
+      radial-gradient(40% 60% at 100% 100%, rgb(220 201 255 / 0.12), transparent 70%),
+      linear-gradient(135deg, var(--color-navy-950), var(--color-navy) 60%, #12407a);
+  }
+
+  /* Small boxed label. Counts as an eyebrow for the one-per-three-sections rule. */
+  .tag {
+    @apply inline-block rounded border border-primary/20 bg-primary/8 px-2.5 py-1 text-[11px] font-bold tracking-[0.1em] text-primary uppercase;
+  }
+
+  .tag-light {
+    @apply border-sky/30 bg-sky/12 text-sky;
+  }
+
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-white shadow-card;
+  }
+
+  /* Frosted glass, for feature and bento cards on gradient sections. Forms, pricing and other
+     dense content keep the crisp `.card`. */
+  .card-glass {
+    @apply rounded-[var(--radius-glass)] border border-white/80 bg-white/60 shadow-glass backdrop-blur-xl;
+  }
+
+  .card-hover {
+    @apply transition-[transform,box-shadow] duration-300 ease-(--ease-out-soft) hover:-translate-y-0.5 hover:shadow-card-hover;
+  }
+
+  .measure {
+    max-width: 65ch;
+  }
+}
+
+/* A hero marked [data-hero-under-header] (the home Showcase) runs under the sticky header. Until the
+   page scrolls, or while the mobile menu is open, the header is transparent and reads as part of
+   the hero. Pure CSS, so it's right from the first paint. Unlayered, so it wins over utilities. */
+body:has([data-hero-under-header])
+  [data-site-header]:not([data-scrolled='true'], [data-menu-open='true']) {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Elements marked [data-reveal] fade up once they scroll into view (see Reveal.tsx). They're only
+   hidden when scripts can run, from the first paint, so content never stays invisible without JS
+   and never flashes in and out while JS loads. */
+@media (scripting: enabled) {
+  [data-reveal]:not([data-reveal='shown']) {
+    opacity: 0;
+  }
+}
+[data-reveal='shown'] {
+  animation: var(--animate-fade-up);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}

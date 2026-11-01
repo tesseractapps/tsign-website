@@ -1,0 +1,19 @@
+{
+  "skillOverrides": {
+    "neon-auth": "off",
+    "neon-functions": "off",
+    "neon-object-storage": "off",
+    "neon-ai-gateway": "off",
+    "brandkit": "off",
+    "gpt-taste": "off",
+    "minimalist-ui": "off",
+    "industrial-brutalist-ui": "off",
+    "high-end-visual-design": "off",
+    "stitch-design-taste": "off",
+    "design-taste-frontend-v1": "off",
+    "image-to-code": "off",
+    "imagegen-frontend-web": "off",
+    "imagegen-frontend-mobile": "off",
+    "full-output-enforcement": "off"
+  }
+}
