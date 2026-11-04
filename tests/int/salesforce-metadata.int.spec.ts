@@ -4,7 +4,12 @@ import { describe, expect, it } from 'vitest'
 
 import {
   isStatusChange,
+  isTrialConversionOnly,
+  paymentDetails,
   planAndSubscriptionMetadata,
+  sameState,
+  subscriptionUpdateDetails,
+  trackedState,
   withPlanAndSubscription,
 } from '@/lib/salesforce-metadata'
 
@@ -138,17 +143,126 @@ describe('Salesforce subscription changes', () => {
     })
   })
 
-  it('sends status, cancellation, trial, plan and renewal changes, not metadata or card changes', () => {
+  it('sends status, cancellation, trial, plan and team-size changes, not renewals, metadata or cards', () => {
     const updated = (previous: object) => ({
       type: 'customer.subscription.updated',
       data: { previous_attributes: previous },
     })
     expect(isStatusChange(updated({ status: 'trialing' }))).toBe(true)
     expect(isStatusChange(updated({ cancel_at_period_end: false, cancel_at: null }))).toBe(true)
-    expect(isStatusChange(updated({ items: {} }))).toBe(true)
+    expect(isStatusChange(updated({ items: { data: [{ quantity: 2 }] } }))).toBe(true)
+    expect(isStatusChange(updated({ items: { data: [{ price: { id: 'price_0' } }] } }))).toBe(true)
+    // A renewal only moves the item's billing period: that's event 2, not 3.
+    expect(
+      isStatusChange(
+        updated({ items: { data: [{ current_period_end: 1 }] }, latest_invoice: 'in_0' }),
+      ),
+    ).toBe(false)
     expect(isStatusChange(updated({ metadata: {} }))).toBe(false)
     expect(isStatusChange(updated({ default_payment_method: 'pm_1' }))).toBe(false)
     expect(isStatusChange({ type: 'customer.subscription.deleted', data: {} })).toBe(true)
     expect(isStatusChange({ type: 'customer.subscription.created', data: {} })).toBe(false)
+  })
+})
+
+describe('Salesforce events 2 and 3', () => {
+  const event = { id: 'evt_9', type: 'customer.subscription.updated', created: 1795000000 }
+
+  it('compares what Salesforce tracks, ignoring the billing period', () => {
+    const before = trackedState(subscription())
+    const renewed = subscription({
+      items: {
+        data: [{ ...subscription().items.data[0]!, current_period_end: 1799999999 }],
+      } as Stripe.Subscription['items'],
+    })
+    expect(sameState(before, trackedState(renewed))).toBe(true)
+    expect(sameState(before, trackedState(subscription({ cancel_at: 1793159800 })))).toBe(false)
+  })
+
+  it('leaves a trial that just became paid to the payment (option b), but not one with other changes', () => {
+    const trial = trackedState(subscription())
+    const paid = trackedState(subscription({ status: 'active' }))
+    const noEvent = { type: event.type, data: {} }
+    expect(isTrialConversionOnly(paid, trial, noEvent)).toBe(true)
+    const paidAndCancelled = trackedState(subscription({ status: 'active', cancel_at: 1 }))
+    expect(isTrialConversionOnly(paidAndCancelled, trial, noEvent)).toBe(false)
+    const pastDue = trackedState(subscription({ status: 'past_due' }))
+    expect(isTrialConversionOnly(pastDue, trial, noEvent)).toBe(false)
+    // No logged state: read from the event.
+    const fromEvent = { type: event.type, data: { previous_attributes: { status: 'trialing' } } }
+    expect(isTrialConversionOnly(paid, null, fromEvent)).toBe(true)
+  })
+
+  it('builds the payment POST with the keys Apex reads, the amount as text and the line period', () => {
+    const invoice = {
+      id: 'in_2',
+      number: 'ABC-0002',
+      hosted_invoice_url: 'https://invoice.stripe.com/i/y',
+      amount_paid: 598800,
+      currency: 'inr',
+      billing_reason: 'subscription_cycle',
+      lines: {
+        data: [
+          {
+            parent: { type: 'subscription_item_details' },
+            period: { start: 1793159800, end: 1824695800 },
+          },
+        ],
+      },
+    } as unknown as Stripe.Invoice
+    expect(paymentDetails(invoice, subscription({ status: 'active' }), 'ann@example.com')).toEqual({
+      email: 'ann@example.com',
+      invoiceUrl: 'https://invoice.stripe.com/i/y',
+      invoiceId: 'in_2',
+      invoiceNumber: 'ABC-0002',
+      stripePriceId: 'price_1',
+      subscriptionId: 'sub_1',
+      invoiceAmountPaid: '5988.00',
+      currency: 'INR',
+      currentPeriodStart: '2026-10-28T03:56:40.000Z',
+      currentPeriodEnd: '2027-10-28T03:56:40.000Z',
+    })
+    const yen = { ...invoice, amount_paid: 12000, currency: 'jpy' } as Stripe.Invoice
+    expect(paymentDetails(yen, subscription(), 'a@b.co').invoiceAmountPaid).toBe('12000')
+  })
+
+  it('builds the change PATCH: a scheduled cancel counts as cancel_at_period_end, dates in seconds', () => {
+    const scheduled = subscriptionUpdateDetails(
+      subscription({ status: 'active', cancel_at: 1824695800, cancel_at_period_end: false }),
+      'ann@example.com',
+      'active',
+      event,
+    )
+    expect(scheduled).toMatchObject({
+      email: 'ann@example.com',
+      user_email: 'ann@example.com',
+      subscriptionId: 'sub_1',
+      customer: 'cus_1',
+      status: 'active',
+      cancel_at_period_end: true,
+      cancel_at: 1824695800,
+      canceled_at: null,
+      current_period_end: 1793159800,
+      renewed_at: null,
+      event_id: 'evt_9',
+    })
+    const ended = subscriptionUpdateDetails(
+      subscription({ status: 'canceled', canceled_at: 1795000000, cancel_at: 1795000000 }),
+      'ann@example.com',
+      'trialing',
+      event,
+    )
+    expect(ended).toMatchObject({
+      status: 'canceled',
+      cancel_at_period_end: false,
+      canceled_at: 1795000000,
+    })
+    const back = subscriptionUpdateDetails(
+      subscription({ status: 'active' }),
+      'a@b.co',
+      'past_due',
+      event,
+    )
+    expect(back.renewed_at).toBe(1795000000)
   })
 })

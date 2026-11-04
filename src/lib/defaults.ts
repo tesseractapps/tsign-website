@@ -12,6 +12,7 @@ export const defaultHeader: GlobalData<Header> = {
     { label: 'How It Works', href: '/#how-it-works' },
     { label: 'Industries', href: '/industries' },
     { label: 'Pricing', href: '/pricing' },
+    { label: 'Billing', href: '/billing' },
     { label: 'Contact Us', href: '/contact' },
   ],
 }
@@ -46,15 +47,15 @@ export const defaultFooter: GlobalData<Footer> = {
       ],
     },
   ],
-  // Add real T-Sign accounts here once they exist.
+  // Add real T sign accounts here once they exist.
   socials: [],
 }
 
 export const defaultHomePage: GlobalData<HomePage> = {
   meta: {
-    title: 'T-Sign | Electronic Signature & Document Workflow Software',
+    title: 'T sign | Electronic Signature & Document Workflow Software',
     description:
-      'Prepare, sign, send and track documents with T-Sign. Start a free 7-day trial and upgrade to paid plans with no document limits.',
+      'Prepare, sign, send and track documents with T sign. Start a free 7-day trial and upgrade to paid plans with no document limits.',
   },
   // Source: TSign_Content.docx v3.0, section 2 (Homepage).
   layout: [
@@ -62,7 +63,7 @@ export const defaultHomePage: GlobalData<HomePage> = {
       blockType: 'hero',
       variant: 'showcase',
       eyebrow: 'No document limits on paid plans',
-      heading: 'Got something to sign? T-Sign it.',
+      heading: 'Got something to sign? T sign it.',
       subheading:
         'Send it. Sign it. Track it. Simple electronic signatures and document workflows for individuals and teams.',
       secondary: 'signin',
@@ -130,7 +131,7 @@ export const defaultHomePage: GlobalData<HomePage> = {
       blockType: 'industryShowcase',
       heading: 'Built for the way you work.',
       intro:
-        'T-Sign is designed for businesses across industries. The examples below show common document workflows, not a limit on who can use the platform.',
+        'T sign is designed for businesses across industries. The examples below show common document workflows, not a limit on who can use the platform.',
     },
     {
       blockType: 'trust',
@@ -147,12 +148,12 @@ export const defaultHomePage: GlobalData<HomePage> = {
     },
     {
       blockType: 'testimonials',
-      heading: 'Teams sign faster with T-Sign',
+      heading: 'Teams sign faster with T sign',
       // Placeholder quotes, kept by decision until real, approved testimonials are available.
       items: [
         {
           quote:
-            'We moved every offer letter to T-Sign and cut four days from our time-to-hire. Candidates sign from their phones before we have hung up the call.',
+            'We moved every offer letter to T sign and cut four days from our time-to-hire. Candidates sign from their phones before we have hung up the call.',
           name: 'Isabel Moreau',
           role: 'Head of People',
           company: 'Halden & Co',
@@ -183,29 +184,29 @@ export const defaultHomePage: GlobalData<HomePage> = {
       heading: 'Frequently Asked Questions',
       items: [
         {
-          question: 'What is T-Sign?',
+          question: 'What is T sign?',
           answer:
-            'T-Sign is electronic signature and document workflow software for preparing, sending, signing and tracking documents in one place.',
+            'T sign is electronic signature and document workflow software for preparing, sending, signing and tracking documents in one place.',
         },
         {
-          question: 'Can I try T-Sign before I subscribe?',
+          question: 'Can I try T sign before I subscribe?',
           answer:
-            'Yes. T-Sign includes a free 7-day trial for eligible new accounts. A valid payment method is required to activate the trial.',
+            'Yes. T sign includes a free 7-day trial for eligible new accounts. A valid payment method is required to activate the trial.',
         },
         {
           question: 'Can I sign my own documents?',
           answer:
-            'Yes. T-Sign supports self-signing as well as sending documents to other people when they need to act.',
+            'Yes. T sign supports self-signing as well as sending documents to other people when they need to act.',
         },
         {
           question: 'Can I send documents to other people?',
           answer:
-            'Yes. Add multiple recipients, prepare the document and send it through the T-Sign workflow.',
+            'Yes. Add multiple recipients, prepare the document and send it through the T sign workflow.',
         },
         {
           question: 'Can I track a document after I send it?',
           answer:
-            'Yes. T-Sign keeps document status visible so you can see what needs action, what is waiting, what is expiring and what is complete.',
+            'Yes. T sign keeps document status visible so you can see what needs action, what is waiting, what is expiring and what is complete.',
         },
         {
           question: 'Are there document limits?',
@@ -213,41 +214,41 @@ export const defaultHomePage: GlobalData<HomePage> = {
             'Paid plans are designed without document limits. The 7-day trial has a small usage allowance so you can experience the core workflow before upgrading.',
         },
         {
-          question: 'Can businesses in different industries use T-Sign?',
+          question: 'Can businesses in different industries use T sign?',
           answer:
-            'Yes. T-Sign is designed as horizontal electronic signature and document workflow software for businesses across industries. Specific legal, regulatory or identity requirements may vary by sector and use case.',
+            'Yes. T sign is designed as horizontal electronic signature and document workflow software for businesses across industries. Specific legal, regulatory or identity requirements may vary by sector and use case.',
         },
       ],
     },
-    { blockType: 'cta', variant: 'navy', heading: 'Got a document? T-Sign it.' },
+    { blockType: 'cta', variant: 'navy', heading: 'Got a document? T sign it.' },
   ],
 }
 
 /** SEO defaults: the copy that used to be hard-coded in page metadata. */
 export const defaultSeo: GlobalData<Seo> = {
   allowIndexing: true,
-  siteName: 'T-Sign',
-  defaultTitle: 'T-Sign | Electronic Signature & Document Workflow Software',
+  siteName: 'T sign',
+  defaultTitle: 'T sign | Electronic Signature & Document Workflow Software',
   defaultDescription:
-    'Prepare, sign, send and track documents with T-Sign. Start a free 7-day trial and upgrade to paid plans with no document limits.',
-  legalName: 'T-Sign',
+    'Prepare, sign, send and track documents with T sign. Start a free 7-day trial and upgrade to paid plans with no document limits.',
+  legalName: 'T sign',
   pricing: {
-    title: 'T-Sign Pricing | Individual & Business eSignature Plans',
+    title: 'T sign Pricing | Individual & Business eSignature Plans',
     description:
-      'Compare T-Sign Individual and Business plans, start a free 7-day trial and move to paid access with simple signing, clear tracking and no document limits.',
+      'Compare T sign Individual and Business plans, start a free 7-day trial and move to paid access with simple signing, clear tracking and no document limits.',
   },
   contact: {
     title: 'Contact',
-    description: 'Talk to the T-Sign team about plans, onboarding or anything else.',
+    description: 'Talk to the T sign team about plans, onboarding or anything else.',
   },
   industries: {
     title: 'Electronic Signature Software by Industry',
     description:
-      'Explore how businesses across industries use T-Sign for electronic signatures, document workflows, tracking, reminders and repeatable document processes.',
+      'Explore how businesses across industries use T sign for electronic signatures, document workflows, tracking, reminders and repeatable document processes.',
   },
   startTrial: {
     title: 'Start Free 7-Day Trial',
     description:
-      'Try T-Sign free for 7 days. Choose Individual or Business, set up your account and experience the core signing workflow before paid access begins.',
+      'Try T sign free for 7 days. Choose Individual or Business, set up your account and experience the core signing workflow before paid access begins.',
   },
 }

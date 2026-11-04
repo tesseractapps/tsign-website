@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
-/* Design tokens: the T-Sign brand colours (navy #0B2D5B, blue #2D8CFF, sky #6ED1FF, light blue
+/* Design tokens: the T sign brand colours (navy #0B2D5B, blue #2D8CFF, sky #6ED1FF, light blue
    #E8F3FF, lavender #DCC9FF, blush #FFD6E7) on the tesseractapps.com.au layout language. */
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -216,4 +216,28 @@ body:has([data-hero-under-header])
     opacity: 1 !important;
     animation: none !important;
   }
+}
+
+/* Dropdowns look the same in every browser: Safari and Firefox otherwise draw their own control
+   (Safari's ignores the border, padding and radius). The browser's arrow is replaced by one chevron.
+   Unlayered so the arrow's room on the right wins over the inputs' `px-*` utilities. */
+select:not([multiple], [size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  padding-inline-end: 2.75rem;
+  cursor: pointer;
+}
+
+/* A locked dropdown reads as a value, not a control: no arrow, and Safari's dimming undone. */
+select:disabled {
+  background-image: none;
+  background-color: var(--color-surface);
+  cursor: default;
+  opacity: 1;
+  color: var(--color-navy);
+  -webkit-text-fill-color: var(--color-navy);
 }

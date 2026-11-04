@@ -1,5 +1,9 @@
 import * as migration_20261101_085720_initial from './20261101_085720_initial';
 import * as migration_20261101_092800_billing_sign_in from './20261101_092800_billing_sign_in';
+import * as migration_20261103_083848_legal_page_details from './20261103_083848_legal_page_details';
+import * as migration_20261103_090957_client_logo_images from './20261103_090957_client_logo_images';
+import * as migration_20261104_055503_email_footer_details from './20261104_055503_email_footer_details';
+import * as migration_20261104_132255_salesforce_log from './20261104_132255_salesforce_log';
 
 export const migrations = [
   {
@@ -10,6 +14,26 @@ export const migrations = [
   {
     up: migration_20261101_092800_billing_sign_in.up,
     down: migration_20261101_092800_billing_sign_in.down,
-    name: '20261101_092800_billing_sign_in'
+    name: '20261101_092800_billing_sign_in',
+  },
+  {
+    up: migration_20261103_083848_legal_page_details.up,
+    down: migration_20261103_083848_legal_page_details.down,
+    name: '20261103_083848_legal_page_details',
+  },
+  {
+    up: migration_20261103_090957_client_logo_images.up,
+    down: migration_20261103_090957_client_logo_images.down,
+    name: '20261103_090957_client_logo_images',
+  },
+  {
+    up: migration_20261104_055503_email_footer_details.up,
+    down: migration_20261104_055503_email_footer_details.down,
+    name: '20261104_055503_email_footer_details',
+  },
+  {
+    up: migration_20261104_132255_salesforce_log.up,
+    down: migration_20261104_132255_salesforce_log.down,
+    name: '20261104_132255_salesforce_log'
   },
 ];

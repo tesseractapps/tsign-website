@@ -13,6 +13,7 @@ import { EmailVerifications } from './collections/EmailVerifications'
 import { Industries } from './collections/Industries'
 import { ContactSubmissions } from './collections/ContactSubmissions'
 import { Customers } from './collections/Customers'
+import { SalesforceLog } from './collections/SalesforceLog'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Plans } from './collections/Plans'
@@ -62,8 +63,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     meta: {
-      titleSuffix: ' · Tsign CMS',
-      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/assets/favicon.svg' }],
+      titleSuffix: ' · T sign CMS',
+      icons: [{ rel: 'icon', type: 'image/png', url: '/assets/favicon.png' }],
     },
     components: {
       graphics: {
@@ -72,7 +73,7 @@ export default buildConfig({
       },
     },
   },
-  collections: [ProductPages, Industries, Pages, Media, Plans, Countries, Currencies, Customers, CheckoutRequests, ContactSubmissions, EmailTemplates, EmailVerifications, EmailChecks, Users],
+  collections: [ProductPages, Industries, Pages, Media, Plans, Countries, Currencies, Customers, CheckoutRequests, SalesforceLog, ContactSubmissions, EmailTemplates, EmailVerifications, EmailChecks, Users],
   globals: [HomePage, Header, Footer, Seo, EmailSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

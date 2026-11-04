@@ -5,7 +5,7 @@ import type { Payload } from 'payload'
 import { checkActiveUser, checkEmailExists, salesforceConfigured, type AccountStatus } from './salesforce'
 
 /**
- * Whether the email already has a T-Sign account, so sign-up should send the visitor to sign in.
+ * Whether the email already has a T sign account, so sign-up should send the visitor to sign in.
  * If Salesforce isn't configured or can't answer, sign-up carries on (logged), rather than turning
  * every new customer away while it's down.
  */
@@ -23,7 +23,7 @@ export async function emailHasAccount(payload: Payload, email: string): Promise<
 }
 
 /**
- * The email's T-Sign account for /billing: its status and the person's name. `unknown` when
+ * The email's T sign account for /billing: its status and the person's name. `unknown` when
  * Salesforce can't answer (logged), null when Salesforce isn't set up at all (the page then leaves
  * the section out).
  */

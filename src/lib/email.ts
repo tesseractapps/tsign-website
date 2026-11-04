@@ -5,11 +5,13 @@ import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintex
 import type { SerializedEditorState } from 'lexical'
 import type { Payload } from 'payload'
 
-import type { EmailTemplate } from '@/payload-types'
+import type { EmailSetting, EmailTemplate } from '@/payload-types'
 
 import {
   defaultEmailBody,
   defaultEmailFooter,
+  defaultNoReplyNotice,
+  defaultSupportEmail,
   emailTemplates,
   type EmailTemplateKey,
 } from './email-defaults'
@@ -85,6 +87,32 @@ const fill = (
     key in values ? format(key, values[key] || '–') : match,
   )
 
+type FooterSettings = Pick<EmailSetting, 'footer' | 'noReplyNotice' | 'supportEmail'>
+
+/**
+ * The footer's lines: the no-reply notice (unless the email can be replied to), where to get help,
+ * the small print, and the website.
+ */
+function footerParts(settings: FooterSettings | null | undefined, replyable: boolean) {
+  const notice = replyable ? '' : settings?.noReplyNotice?.trim() || defaultNoReplyNotice
+  const support = settings?.supportEmail?.trim() || defaultSupportEmail
+  const small = settings?.footer?.trim() || defaultEmailFooter
+  const website = site.url.replace(/^https?:\/\//, '')
+  const text = [notice, `For any issues, write to ${support}.`, '', small, site.url]
+    .filter((line, i) => line || i === 2)
+    .join('\n')
+  const html = [
+    notice && escapeHtml(notice).replace(/\n/g, '<br>'),
+    `For any issues, write to <a href="mailto:${escapeHtml(support)}" style="color:#1b6fe0">${escapeHtml(support)}</a>.`,
+  ]
+    .filter(Boolean)
+    .join('<br>')
+    .concat(
+      `<br><br>${escapeHtml(small).replace(/\n/g, '<br>')}<br><a href="${escapeHtml(site.url)}" style="color:#1b6fe0">${escapeHtml(website)}</a>`,
+    )
+  return { text, html }
+}
+
 /** The branded frame every email shares. */
 function layout(body: string, footer: string) {
   return `<!doctype html>
@@ -94,9 +122,9 @@ function layout(body: string, footer: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7fb;padding:32px 12px">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e3e8f0;border-radius:14px;overflow:hidden;font-family:Inter,'Segoe UI',Arial,sans-serif">
-<tr><td style="background:#0b2d5b;padding:20px 32px"><img src="${site.url}/assets/logo-white.png" width="75" height="32" alt="Tsign" style="display:block;border:0"></td></tr>
+<tr><td style="background:#0b2d5b;padding:20px 32px"><img src="${site.url}/assets/email-logo.png" width="113" height="48" alt="T sign" style="display:block;border:0"></td></tr>
 <tr><td style="padding:32px;color:#4d525f;font-size:15px;line-height:1.6">${body}</td></tr>
-<tr><td style="padding:18px 32px;border-top:1px solid #e3e8f0;color:#8a93a3;font-size:12px;line-height:1.5">${escapeHtml(footer).replace(/\n/g, '<br>')}</td></tr>
+<tr><td style="padding:18px 32px;border-top:1px solid #e3e8f0;color:#8a93a3;font-size:12px;line-height:1.5">${footer}</td></tr>
 </table>
 </td></tr>
 </table>
@@ -114,12 +142,12 @@ export function renderEmail({
   template,
   key,
   values,
-  footer,
+  settings,
 }: {
   template: Partial<TemplateContent> | null
   key: EmailTemplateKey
   values: Record<string, string>
-  footer?: string | null
+  settings?: FooterSettings | null
 }): RenderedEmail {
   const subject = template?.subject?.trim() || emailTemplates[key].subject
   const hasBody = Boolean(
@@ -130,7 +158,8 @@ export function renderEmail({
   const body = (hasBody
     ? template!.body
     : defaultEmailBody(key)) as unknown as SerializedEditorState
-  const small = footer?.trim() || defaultEmailFooter
+  // The team's contact alert is sent with the visitor as reply-to, so it can be answered.
+  const footer = footerParts(settings, key === 'contactAlert')
 
   const html = fill(
     inlineStyles(convertLexicalToHTML({ data: body, disableContainer: true })),
@@ -143,8 +172,8 @@ export function renderEmail({
     subject: fill(subject, values, (_, value) => value)
       .replace(/\s+/g, ' ')
       .trim(),
-    html: layout(html, small),
-    text: `${text}\n\n--\n${small}`,
+    html: layout(html, footer.html),
+    text: `${text}\n\n--\n${footer.text}`,
   }
 }
 
@@ -172,7 +201,6 @@ export async function sendContactEmails(payload: Payload, contact: ContactMessag
     company: contact.company ?? '',
     date: new Date().toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' }),
   }
-  const { footer } = settings
 
   const recipients = (alert?.recipients ?? []).map((row) => row.email).filter(Boolean)
   if (alert && recipients.length) {
@@ -180,7 +208,7 @@ export async function sendContactEmails(payload: Payload, contact: ContactMessag
       .sendEmail({
         to: recipients,
         replyTo: contact.email,
-        ...renderEmail({ template: alert, key: 'contactAlert', values, footer }),
+        ...renderEmail({ template: alert, key: 'contactAlert', values, settings }),
       })
       .catch((err: unknown) => payload.logger.error({ err }, 'Sending the contact alert failed'))
   }
@@ -189,7 +217,7 @@ export async function sendContactEmails(payload: Payload, contact: ContactMessag
     await payload
       .sendEmail({
         to: contact.email,
-        ...renderEmail({ template: confirmation, key: 'contactConfirmation', values, footer }),
+        ...renderEmail({ template: confirmation, key: 'contactConfirmation', values, settings }),
       })
       .catch((err: unknown) =>
         payload.logger.error({ err }, 'Sending the contact confirmation failed'),
@@ -213,6 +241,6 @@ export async function renderCodeEmail(
     template,
     key,
     values: { email, code, minutes: String(minutes) },
-    footer: settings.footer,
+    settings,
   })
 }

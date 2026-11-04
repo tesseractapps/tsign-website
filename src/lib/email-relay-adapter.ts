@@ -35,7 +35,7 @@ export const emailRelayAdapter = (): EmailAdapter<RelayResponse> => {
     return {
       name: 'email-relay',
       defaultFromAddress: fromEmail,
-      defaultFromName: 'Tsign',
+      defaultFromName: 'T sign',
       sendEmail: async (message) => {
         const toEmail = addresses(message.to)
         if (!toEmail.length) throw new Error('An email needs at least one recipient.')

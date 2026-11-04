@@ -1,5 +1,5 @@
 /**
- * Client for TesseractApps' email relay, the service Salesforce sends T-Sign email through
+ * Client for TesseractApps' email relay, the service Salesforce sends T sign email through
  * (`EmailRelayService` in Apex). Same endpoints and payloads:
  *
  * - `addClient` registers a sender (organisation, from address, display name); the relay then

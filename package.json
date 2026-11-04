@@ -19,6 +19,8 @@
     "seed:export": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed-export.ts",
     "stripe:setup": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/stripe-setup.ts",
     "stripe:listen": "stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed,checkout.session.expired,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted,customer.subscription.paused,customer.subscription.resumed,invoice.paid,invoice.payment_failed --forward-to localhost:3000/api/stripe/webhook",
+    "email:status": "tsx scripts/email-status.ts",
+    "email:register": "tsx scripts/email-register.ts",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_DIRECT=true payload migrate",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_DIRECT=true payload migrate:create",
     "typecheck": "tsc --noEmit"

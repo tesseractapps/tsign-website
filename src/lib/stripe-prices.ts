@@ -156,7 +156,7 @@ export async function syncPlanPrices(
       .find(Boolean) ?? existing.map(productOf).find(Boolean)
   let productId = product?.id
   if (product) {
-    const name = `Tsign ${plan.name}`
+    const name = `T sign ${plan.name}`
     const changes: Stripe.ProductUpdateParams = {}
     if (!product.active) changes.active = true
     if (product.name !== name) changes.name = name
@@ -174,7 +174,7 @@ export async function syncPlanPrices(
     } else {
       if (!productId) {
         const created = await stripe.products.create({
-          name: `Tsign ${plan.name}`,
+          name: `T sign ${plan.name}`,
           description: plan.tagline || undefined,
           metadata,
         })

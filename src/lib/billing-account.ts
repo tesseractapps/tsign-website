@@ -175,7 +175,7 @@ export async function loadBillingAccount(payload: Payload, email: string) {
         return {
           id: subscription.id,
           customerId: idOf(subscription.customer) ?? '',
-          planName: plan?.name ?? 'T-Sign',
+          planName: plan?.name ?? 'T sign',
           perUser: Boolean(plan?.perUser),
           seats: plan?.perUser ? (item?.quantity ?? 1) : null,
           interval: item?.price.recurring?.interval === 'year' ? 'year' : 'month',

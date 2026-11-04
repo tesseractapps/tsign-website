@@ -573,7 +573,7 @@ export type AccountDetails = {
 /** Error messages keyed by form field name (`id_<key>` for identifiers). */
 export type AccountErrors = Record<string, string>
 
-/** Shown when the email already has a T-Sign account (Salesforce), with a sign-in link. */
+/** Shown when the email already has a T sign account (Salesforce), with a sign-in link. */
 export const EMAIL_EXISTS = 'An account with this email already exists.'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

@@ -23,7 +23,10 @@ function mockFetch(responses: { status: number; body: unknown }[]) {
   return calls
 }
 
-const token = { status: 200, body: { access_token: '00Dtoken', instance_url: 'https://acme.my.salesforce.com' } }
+const token = {
+  status: 200,
+  body: { access_token: '00Dtoken', instance_url: 'https://acme.my.salesforce.com' },
+}
 
 describe('salesforce', () => {
   beforeEach(() => {
@@ -45,7 +48,10 @@ describe('salesforce', () => {
     const form = new URLSearchParams(String(calls[0].init.body))
     expect(form.get('grant_type')).toBe('urn:ietf:params:oauth:grant-type:jwt-bearer')
     const [header, claims, signature] = form.get('assertion')!.split('.')
-    expect(JSON.parse(Buffer.from(header, 'base64url').toString())).toEqual({ alg: 'RS256', typ: 'JWT' })
+    expect(JSON.parse(Buffer.from(header, 'base64url').toString())).toEqual({
+      alg: 'RS256',
+      typ: 'JWT',
+    })
     const payload = JSON.parse(Buffer.from(claims, 'base64url').toString())
     expect(payload).toMatchObject({
       iss: 'consumer-key',
@@ -86,35 +92,63 @@ describe('salesforce', () => {
   })
 
   it('throws with Salesforce’s reason, so Stripe retries the webhook', async () => {
-    mockFetch([{ status: 400, body: { error: 'invalid_grant', error_description: 'user hasn’t approved this consumer' } }])
+    mockFetch([
+      {
+        status: 400,
+        body: { error: 'invalid_grant', error_description: 'user hasn’t approved this consumer' },
+      },
+    ])
     const { sendToSalesforce } = await import('@/lib/salesforce')
-    await expect(sendToSalesforce('{}')).rejects.toThrow('invalid_grant user hasn’t approved this consumer')
+    await expect(sendToSalesforce('{}')).rejects.toThrow(
+      'invalid_grant user hasn’t approved this consumer',
+    )
   })
 
-  it('posts subscription changes to SALESFORCE_STATUS_PATH, an Apex path or a full URL', async () => {
-    process.env.SALESFORCE_STATUS_PATH = '/services/apexrest/stripe/status/'
-    let calls = mockFetch([token, { status: 200, body: {} }])
-    let sf = await import('@/lib/salesforce')
-    expect(sf.salesforceStatusConfigured()).toBe(true)
-    await sf.sendStatusToSalesforce('{"id":"evt_2","type":"customer.subscription.updated"}')
-    expect(calls[1].url).toBe('https://acme.my.salesforce.com/services/apexrest/stripe/status/')
-    expect(calls[1].init.body).toBe('{"id":"evt_2","type":"customer.subscription.updated"}')
+  it('posts payments and patches subscription changes to updateCancelSubscription by default', async () => {
+    delete process.env.SALESFORCE_STATUS_PATH
+    const calls = mockFetch([
+      token,
+      { status: 200, body: { status: 'success' } },
+      { status: 200, body: {} },
+    ])
+    const sf = await import('@/lib/salesforce')
+    const reply = await sf.sendSubscriptionPayment({
+      email: 'ann@example.com',
+      invoiceAmountPaid: '24.00',
+    })
+    expect(reply.status).toBe(200)
+    expect(calls[1].url).toBe(
+      'https://acme.my.salesforce.com/services/apexrest/user/updateCancelSubscription/',
+    )
+    expect(calls[1].init.method).toBe('POST')
+    expect(JSON.parse(String(calls[1].init.body))).toEqual({
+      email: 'ann@example.com',
+      invoiceAmountPaid: '24.00',
+    })
+    await sf.sendSubscriptionUpdate({ email: 'ann@example.com', status: 'canceled' })
+    expect(calls[2].url).toBe(calls[1].url)
+    expect(calls[2].init.method).toBe('PATCH')
+  })
 
-    vi.resetModules()
+  it('uses SALESFORCE_STATUS_PATH when set (an Apex path or a full URL)', async () => {
     process.env.SALESFORCE_STATUS_PATH = 'https://acme.my.salesforce-sites.com/status'
-    calls = mockFetch([token, { status: 200, body: {} }])
-    sf = await import('@/lib/salesforce')
-    await sf.sendStatusToSalesforce('{}')
+    const calls = mockFetch([token, { status: 200, body: {} }])
+    const sf = await import('@/lib/salesforce')
+    await sf.sendSubscriptionUpdate({})
     expect(calls[1].url).toBe('https://acme.my.salesforce-sites.com/status')
     delete process.env.SALESFORCE_STATUS_PATH
   })
 
-  it('sends no subscription changes until SALESFORCE_STATUS_PATH is set', async () => {
-    delete process.env.SALESFORCE_STATUS_PATH
+  it('throws with Salesforce’s reply when Apex refuses, for the log and a Stripe retry', async () => {
+    mockFetch([
+      token,
+      { status: 404, body: { status: 'error', message: 'No TSign Organisation found' } },
+    ])
     const sf = await import('@/lib/salesforce')
-    expect(sf.salesforceConfigured()).toBe(true)
-    expect(sf.salesforceStatusConfigured()).toBe(false)
-    await expect(sf.sendStatusToSalesforce('{}')).rejects.toThrow('SALESFORCE_STATUS_PATH is not set')
+    const error = await sf.sendSubscriptionPayment({}).catch((e: unknown) => e)
+    expect(error).toBeInstanceOf(sf.SalesforceError)
+    expect((error as InstanceType<typeof sf.SalesforceError>).reply?.status).toBe(404)
+    expect(String(error)).toContain('No TSign Organisation found')
   })
 
   it('reports when it isn’t configured', async () => {
@@ -137,7 +171,10 @@ describe('salesforce duplicate email check', () => {
   it('asks Apex by email, and reads duplicate and not_found', async () => {
     const calls = mockFetch([
       token,
-      { status: 200, body: { status: 'duplicate', message: 'An account with this email already exists.' } },
+      {
+        status: 200,
+        body: { status: 'duplicate', message: 'An account with this email already exists.' },
+      },
       { status: 200, body: { status: 'not_found' } },
     ])
     const { checkEmailExists } = await import('@/lib/salesforce')
@@ -171,7 +208,9 @@ describe('salesforce duplicate email check', () => {
   it('throws when Salesforce can’t answer, so sign-up can carry on', async () => {
     mockFetch([token, { status: 500, body: { status: 'error', message: 'boom' } }])
     const { checkEmailExists } = await import('@/lib/salesforce')
-    await expect(checkEmailExists('new@example.com')).rejects.toThrow('duplicate check failed (500)')
+    await expect(checkEmailExists('new@example.com')).rejects.toThrow(
+      'duplicate check failed (500)',
+    )
   })
 })
 
@@ -190,7 +229,12 @@ describe('salesforce active user check', () => {
       token,
       {
         status: 200,
-        body: { status: 'success', firstName: 'Adam', lastName: 'Smith', message: 'Active user found.' },
+        body: {
+          status: 'success',
+          firstName: 'Adam',
+          lastName: 'Smith',
+          message: 'Active user found.',
+        },
       },
       {
         status: 404,
@@ -212,7 +256,10 @@ describe('salesforce active user check', () => {
     mockFetch([
       token,
       { status: 200, body: { status: 'maybe' } },
-      { status: 404, body: [{ errorCode: 'NOT_FOUND', message: 'Could not find a match for URL' }] },
+      {
+        status: 404,
+        body: [{ errorCode: 'NOT_FOUND', message: 'Could not find a match for URL' }],
+      },
     ])
     const { checkActiveUser } = await import('@/lib/salesforce')
     await expect(checkActiveUser('a@x.com')).rejects.toThrow('active user check failed (200)')

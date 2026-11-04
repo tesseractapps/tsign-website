@@ -37,7 +37,7 @@ export async function ensureWebhook(stripe: Stripe, siteUrl: string) {
   if (!url.startsWith('https://')) {
     throw new Error(`Stripe webhooks need a public https address; SITE_URL gives ${url}`)
   }
-  const description = 'Tsign website: checkout and subscription sync'
+  const description = 'T sign website: checkout and subscription sync'
   const endpoints = await stripe.webhookEndpoints.list({ limit: 100 })
   const existing = endpoints.data.find((endpoint) => endpoint.url === url)
   if (!existing) {
@@ -78,7 +78,7 @@ export async function ensureWebhook(stripe: Stripe, siteUrl: string) {
  * Creates or updates the Customer Portal configuration that /billing (and the checkout success
  * page's "Manage billing") opens: invoice history, card, name, address, phone and tax ID, and
  * cancelling at the end of the period with a reason. Plans and team sizes can't be changed there,
- * and neither can the email: it's how customers sign in to /billing and how the T-Sign app knows
+ * and neither can the email: it's how customers sign in to /billing and how the T sign app knows
  * them.
  */
 export async function ensurePortal(stripe: Stripe, siteUrl: string) {
@@ -116,7 +116,7 @@ export async function ensurePortal(stripe: Stripe, siteUrl: string) {
   }
   const created = await stripe.billingPortal.configurations.create({
     ...settings,
-    name: 'Tsign website',
+    name: 'T sign website',
   })
   cachedPortalId = created.id
   return { id: created.id, status: 'created' as const }

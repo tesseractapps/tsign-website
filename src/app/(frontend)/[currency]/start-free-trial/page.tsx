@@ -36,7 +36,7 @@ export default async function StartFreeTrialPage() {
           variant: 'statement',
           heading: 'Start your free 7-day trial.',
           subheading:
-            'Choose how you will use T-Sign, complete your account details and start exploring the core workflow.',
+            'Choose how you will use T sign, complete your account details and start exploring the core workflow.',
         }}
       />
 
@@ -79,7 +79,7 @@ export default async function StartFreeTrialPage() {
       />
 
       <p className="container-x pb-20 text-lg md:pb-28">
-        Already T-Signing?{' '}
+        Already T signing?{' '}
         <Link
           href="/sign-in"
           {...newTab}

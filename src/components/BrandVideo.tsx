@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/cn'
 
-/** The T-Sign intro film (1280×718, H.264 with sound, about 1.9 MB). */
+/** The T sign intro film (1280×718, H.264 with sound, about 1.9 MB). */
 const SRC = '/assets/video/tsign-intro.mp4'
 /** Its "signed ✓" frame, shown until it plays and to visitors who prefer reduced motion. */
 const POSTER = '/assets/video/tsign-intro-poster.webp'
@@ -98,7 +98,7 @@ export function BrandVideo({ className }: { className?: string }) {
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
-          aria-label="T-Sign intro: one mascot struggles with a giant pen while the other signs in seconds with T-Sign."
+          aria-label="T sign intro: one mascot struggles with a giant pen while the other signs in seconds with T sign."
         >
           <source src={SRC} type="video/mp4" />
         </video>

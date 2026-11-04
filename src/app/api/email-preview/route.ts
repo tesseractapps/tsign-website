@@ -23,7 +23,7 @@ async function renderSaved(request: Request, id: unknown) {
     template,
     key: template.purpose,
     values: sampleEmailValues,
-    footer: settings.footer,
+    settings,
   })
   return { payload, user, email }
 }

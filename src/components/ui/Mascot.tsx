@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { cn } from '@/lib/cn'
 
 /**
- * The T-Sign mascots (white buddy with a tie, lavender buddy), cut from the brand character sheet
+ * The T sign mascots (white buddy with a tie, lavender buddy), cut from the brand character sheet
  * into `public/assets/mascot/`. Each cutout is sharp on high-density screens up to about half its
  * pixel width, so keep them small. Decorative: the copy beside them carries the meaning.
  *

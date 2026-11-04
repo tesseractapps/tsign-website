@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/Button'
+import { RequiredMark } from '@/components/ui/Required'
 import { EMAIL_EXISTS, isEmail } from '@/lib/account-details'
 import { cn } from '@/lib/cn'
 
@@ -16,7 +17,7 @@ const CODE_LENGTH = 6
 /**
  * Email input with one-time-code verification. Sends a code via /api/verify-email, checks it via
  * /api/verify-email/confirm, and hands the resulting token to the parent for /api/checkout.
- * Changing the email after verifying clears the token. An email that already has a T-Sign account
+ * Changing the email after verifying clears the token. An email that already has a T sign account
  * (checked in Salesforce) gets a sign-in link instead of a code.
  */
 export function EmailVerificationField({
@@ -115,6 +116,7 @@ export function EmailVerificationField({
     <div className="sm:col-span-2">
       <label htmlFor="checkout-email" className="text-sm font-semibold text-navy">
         {label}
+        <RequiredMark />
       </label>
       <div className="flex gap-2">
         <div className="relative flex-1">
@@ -122,6 +124,7 @@ export function EmailVerificationField({
             id="checkout-email"
             name="email"
             type="email"
+            aria-required
             inputMode="email"
             autoComplete="email"
             spellCheck={false}
@@ -214,7 +217,7 @@ export function EmailVerificationField({
           'Email verified.'
         ) : shownError === EMAIL_EXISTS ? (
           <>
-            {EMAIL_EXISTS} Already T-Signing?{' '}
+            {EMAIL_EXISTS} Already T signing?{' '}
             <Link
               href="/sign-in"
               {...newTab}

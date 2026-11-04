@@ -42,7 +42,7 @@ export default async function BillingPage({ params, searchParams }: Props) {
         <PageHero
           label="Billing"
           title="Manage your billing"
-          description="Update your card, download invoices or cancel your T-Sign subscription."
+          description="Update your card, download invoices or cancel your T sign subscription."
         />
         <section className="bg-surface pb-16 md:pb-24">
           <div className="container-x relative -mt-10 max-w-lg md:-mt-14">
@@ -60,7 +60,7 @@ export default async function BillingPage({ params, searchParams }: Props) {
                 prefetch={false}
                 className="font-semibold text-primary hover:underline"
               >
-                Sign in to T-Sign →
+                Sign in to T sign →
               </Link>
             </p>
           </div>
@@ -120,7 +120,7 @@ export default async function BillingPage({ params, searchParams }: Props) {
             <div className="card p-6 shadow-float sm:p-9">
               <h2 className="text-2xl font-semibold">No subscription found</h2>
               <p className="mt-3 [overflow-wrap:anywhere]">
-                We couldn&apos;t find a T-Sign subscription for {email}. If you subscribed with
+                We couldn&apos;t find a T sign subscription for {email}. If you subscribed with
                 another email, sign out and use that one.
               </p>
               <ButtonLink href="/pricing" className="mt-6" arrow>
@@ -187,18 +187,18 @@ export default async function BillingPage({ params, searchParams }: Props) {
 const accountStates = {
   active: {
     badge: { label: 'Active', tone: 'bg-success/10 text-success' },
-    text: (email: string) => `Your T-Sign account for ${email} is active.`,
+    text: (email: string) => `Your T sign account for ${email} is active.`,
   },
   inactive: {
     badge: { label: 'Not active', tone: 'bg-accent/10 text-accent' },
     text: () =>
-      "Your T-Sign account isn't active, so you can't sign in right now. Contact our support team and we'll help you get back in.",
+      "Your T sign account isn't active, so you can't sign in right now. Contact our support team and we'll help you get back in.",
   },
   // Salesforce answers the same for an inactive account and no account at all.
   not_found: {
     badge: { label: 'Not active', tone: 'bg-accent/10 text-accent' },
     text: (email: string) =>
-      `There's no active T-Sign account for ${email}, so you can't sign in right now. If you've just subscribed, your login details may still be on their way. Otherwise, contact our support team and we'll help you get in.`,
+      `There's no active T sign account for ${email}, so you can't sign in right now. If you've just subscribed, your login details may still be on their way. Otherwise, contact our support team and we'll help you get in.`,
   },
   unknown: {
     badge: null,
@@ -206,7 +206,7 @@ const accountStates = {
   },
 } as const
 
-/** The T-Sign account (in Salesforce) for the signed-in email, with support details if it isn't active. */
+/** The T sign account (in Salesforce) for the signed-in email, with support details if it isn't active. */
 function AccountCard({
   status,
   name,
@@ -228,7 +228,7 @@ function AccountCard({
         </span>
         <div className="min-w-0 flex-1">
           <h2 id="account-heading" className="text-xl font-semibold">
-            Your <span className="whitespace-nowrap">T-Sign</span> account
+            Your <span className="whitespace-nowrap">T sign</span> account
           </h2>
           {/* Long emails wrap rather than run off narrow screens. */}
           <p className="mt-0.5 text-sm text-muted [overflow-wrap:anywhere]">
@@ -250,7 +250,7 @@ function AccountCard({
 
       {status === 'active' && (
         <ButtonLink href="/sign-in" {...newTab} prefetch={false} variant="outline" className="mt-6">
-          Sign in to T-Sign
+          Sign in to T sign
           <ExternalLink className="size-4" aria-hidden />
         </ButtonLink>
       )}
@@ -266,7 +266,7 @@ function AccountCard({
             </ButtonLink>
             {supportEmail && (
               <a
-                href={`mailto:${supportEmail}?subject=${encodeURIComponent('T-Sign account help')}`}
+                href={`mailto:${supportEmail}?subject=${encodeURIComponent('T sign account help')}`}
                 className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
               >
                 <Mail className="size-4" aria-hidden />
@@ -316,7 +316,7 @@ function SubscriptionCard({
             ? `Ended on ${date(s.endedAt)}.`
             : 'Ended.'
           : state.kind === 'payment_issue'
-            ? "We couldn't take your last payment. Pay the open invoice or update your card to keep using T-Sign."
+            ? "We couldn't take your last payment. Pay the open invoice or update your card to keep using T sign."
             : state.kind === 'processing'
               ? 'Your payment is still clearing.'
               : state.kind === 'paused'

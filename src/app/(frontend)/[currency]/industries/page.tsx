@@ -34,7 +34,7 @@ export default async function IndustriesPage() {
           variant: 'statement',
           heading: 'Different work. Same need for a clear document flow.',
           subheading:
-            'Every industry has its own documents, people and pace. T-Sign keeps signing, tracking and follow-up visible.',
+            'Every industry has its own documents, people and pace. T sign keeps signing, tracking and follow-up visible.',
           secondary: 'pricing',
         }}
       />
@@ -46,7 +46,7 @@ export default async function IndustriesPage() {
           </h2>
           <p className="measure mt-4 text-lg leading-relaxed">
             Each industry page shows what signing, tracking and follow-up look like in context.
-            T-Sign is not limited to the industries listed below: it is designed for suitable
+            T sign is not limited to the industries listed below: it is designed for suitable
             electronic-signature and document-workflow use cases across industries. Regulated or
             specialised sectors should confirm any legal, identity, security or compliance
             requirements that apply to their use case.
@@ -71,7 +71,7 @@ export default async function IndustriesPage() {
             <p className="card mt-12 p-8 text-center">Industry pages are on their way.</p>
           )}
           <p className="measure mt-10 leading-relaxed">
-            Each industry page uses the same T-Sign product, but shows the documents, workflows and
+            Each industry page uses the same T sign product, but shows the documents, workflows and
             situations most relevant to that sector.
           </p>
         </div>
@@ -81,7 +81,7 @@ export default async function IndustriesPage() {
         block={{
           blockType: 'cta',
           variant: 'navy',
-          heading: 'Got a document? T-Sign it.',
+          heading: 'Got a document? T sign it.',
           body: 'Start your free 7-day trial. Set up takes minutes.',
         }}
       />

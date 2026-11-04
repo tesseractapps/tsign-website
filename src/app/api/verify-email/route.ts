@@ -13,7 +13,7 @@ const CHECKS_PER_IP_PER_HOUR = 10
 
 /**
  * Emails a one-time code to verify the address entered in the pre-checkout form, unless the email
- * already has a T-Sign account (409 `email_exists`: the form offers sign-in instead).
+ * already has a T sign account (409 `email_exists`: the form offers sign-in instead).
  */
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as { email?: unknown } | null

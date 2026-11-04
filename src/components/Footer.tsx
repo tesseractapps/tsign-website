@@ -1,7 +1,10 @@
 import Link from 'next/link'
 
+import { CookieSettingsButton } from '@/components/Analytics'
+
 import { visible } from '@/fields/hidden'
 import { getFooter, getHiddenPaths, linksToHidden } from '@/lib/payload'
+import { gaMeasurementId } from '@/lib/analytics'
 import { linkTarget } from '@/lib/links'
 
 import { Logo } from './ui/Logo'
@@ -56,6 +59,8 @@ export async function Footer() {
             <p>
               © {new Date().getFullYear()} TesseractApps. All rights reserved.
             </p>
+            {/* With analytics on, anyone can change their cookie choice. */}
+            {gaMeasurementId() && <CookieSettingsButton className="cursor-pointer hover:text-white" />}
           </div>
           <ul className="flex gap-5">
             {visible(footer.socials).map((social) => (

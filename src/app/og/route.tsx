@@ -24,7 +24,7 @@ export function GET(request: Request) {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> only */}
-        <img src={new URL('/assets/logo-white.png', request.url).href} alt={site.name} width={234} height={100} />
+        <img src={new URL('/assets/logo-white.png', request.url).href} alt={site.name} width={236} height={100} />
         <div style={{ display: 'flex', fontSize: title.length > 60 ? 60 : 76, fontWeight: 700, lineHeight: 1.1, letterSpacing: -2, maxWidth: 1000 }}>
           {title}
         </div>

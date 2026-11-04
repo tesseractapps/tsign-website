@@ -46,7 +46,7 @@ export const Seo: GlobalConfig = {
             {
               name: 'siteName',
               type: 'text',
-              admin: { description: 'Appended to page titles: “Pricing | T-Sign”.' },
+              admin: { description: 'Appended to page titles: “Pricing | T sign”.' },
             },
             {
               name: 'defaultTitle',

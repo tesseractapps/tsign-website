@@ -1,9 +1,33 @@
+import Image from 'next/image'
+
 import { Icon } from '@/components/ui/Icon'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+import { mediaSrc } from '@/lib/media'
 import type { TrustBlock } from '@/payload-types'
 
-/** Monogram mark for placeholder customer names. Swap for real SVG logos when available. */
+type Logo = NonNullable<TrustBlock['logos']>[number]
+
+/** A client's uploaded logo, with its name as the alt text; the monogram until one is uploaded. */
+function ClientLogo({ logo }: { logo: Logo }) {
+  const media = typeof logo.logo === 'object' ? logo.logo : null
+  const src = mediaSrc(media)
+  if (!media || !src) return <Monogram name={logo.name} />
+  return (
+    <span className="flex h-10 items-center justify-center">
+      <Image
+        src={src}
+        alt={logo.name}
+        width={media.width ?? 160}
+        height={media.height ?? 40}
+        sizes="160px"
+        className="h-full max-h-10 w-auto max-w-[160px] object-contain"
+      />
+    </span>
+  )
+}
+
+/** Monogram mark for a client without an uploaded logo. */
 function Monogram({ name }: { name: string }) {
   const letters = name
     .split(/[\s&]+/)
@@ -40,7 +64,7 @@ export function Trust({ block }: { block: TrustBlock }) {
             <ul className="mt-8 grid grid-cols-2 items-center gap-x-6 gap-y-7 sm:grid-cols-3 lg:grid-cols-6">
               {logos.map((logo) => (
                 <li key={logo.id ?? logo.name}>
-                  <Monogram name={logo.name} />
+                  <ClientLogo logo={logo} />
                 </li>
               ))}
             </ul>

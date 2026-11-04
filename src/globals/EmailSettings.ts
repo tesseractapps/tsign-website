@@ -1,10 +1,15 @@
 import type { GlobalConfig } from 'payload'
 
 import { admins, isAdminUser } from '../access'
-import { defaultEmailFooter } from '../lib/email-defaults'
+import {
+  defaultEmailFooter,
+  defaultNoReplyNotice,
+  defaultSupportEmail,
+} from '../lib/email-defaults'
 
 /**
- * Inbox → Email settings: the footer of every email. Each email's wording and recipients live in
+ * Inbox → Email settings: the footer of every email (the notice, the support address, the small
+ * print and a link to the website). Each email's wording and recipients live in
  * Inbox → Email templates.
  */
 export const EmailSettings: GlobalConfig = {
@@ -19,10 +24,28 @@ export const EmailSettings: GlobalConfig = {
   access: { read: admins, update: admins },
   fields: [
     {
+      name: 'noReplyNotice',
+      type: 'textarea',
+      defaultValue: defaultNoReplyNotice,
+      admin: {
+        description:
+          'The first line of the footer. Left out of the contact alert to the team, whose replies go to the person who wrote in.',
+      },
+    },
+    {
+      name: 'supportEmail',
+      type: 'email',
+      defaultValue: defaultSupportEmail,
+      admin: { description: 'Shown as "For any issues, write to …".' },
+    },
+    {
       name: 'footer',
       type: 'textarea',
       defaultValue: defaultEmailFooter,
-      admin: { description: 'Small print at the bottom of every email.' },
+      admin: {
+        description:
+          'Small print under those, followed by a link to the website (its address comes from SITE_URL).',
+      },
     },
   ],
 }

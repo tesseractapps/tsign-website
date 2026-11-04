@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { Button, ButtonArrow } from '@/components/ui/Button'
+import { RequiredMark, RequiredNote } from '@/components/ui/Required'
 import {
   addressFormat,
   businessTypes,
@@ -70,6 +71,7 @@ function Field({
     name: string
     'aria-invalid': boolean
     'aria-describedby'?: string
+    'aria-required'?: boolean
     className: string
   }) => ReactNode
 }) {
@@ -78,13 +80,14 @@ function Field({
     <div className={className}>
       <label htmlFor={id} className="text-sm font-semibold text-navy">
         {label}
-        {optional && <span className="font-normal text-muted"> (optional)</span>}
+        {optional ? <span className="font-normal text-muted"> (optional)</span> : <RequiredMark />}
       </label>
       {children({
         id,
         name,
         'aria-invalid': Boolean(error),
         'aria-describedby': error ? `${id}-error` : undefined,
+        'aria-required': !optional || undefined,
         className: fieldClass(error),
       })}
       <p id={`${id}-error`} className="mt-2 text-sm text-accent empty:hidden">
@@ -105,7 +108,7 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <fieldset className="border-t border-line pt-6 first:border-t-0 first:pt-0">
+    <fieldset className="border-t border-line pt-6 first-of-type:border-t-0 first-of-type:pt-0">
       {title ? (
         <legend className="float-left mb-4 w-full text-sm font-bold tracking-wide text-navy uppercase">
           {title}
@@ -146,6 +149,9 @@ export function CheckoutDialog({
   })
   // The initial guess, so the located country can replace it but not a country the visitor chose.
   const guessRef = useRef(country)
+  // A country found from the currency or location can't be changed (it sets the billing currency);
+  // the dropdown stays open only when neither found one, so nobody is stuck.
+  const [countryLocked, setCountryLocked] = useState(Boolean(country))
   const countryRef = useRef(country)
   useEffect(() => {
     countryRef.current = country
@@ -181,6 +187,7 @@ export function CheckoutDialog({
         // Only replace the currency-based guess, never a country the visitor picked.
         if (current === located || (current && current !== guessRef.current)) return
         setCountry(located)
+        setCountryLocked(true)
         setState('')
       })
       .catch(() => undefined)
@@ -398,6 +405,7 @@ export function CheckoutDialog({
             noValidate
             className="space-y-6"
           >
+            <RequiredNote />
             {selection?.teamSize && (
               <Section title="Team">
                 <Field name="teamSize" label="Team size" error={errors.teamSize}>
@@ -518,24 +526,41 @@ export function CheckoutDialog({
                 className="sm:col-span-2"
               >
                 {(p) => (
-                  <select
-                    {...p}
-                    autoComplete="country"
-                    value={country}
-                    onChange={(e) => {
-                      setCountry(e.target.value)
-                      setState('')
-                    }}
-                  >
-                    <option value="" disabled>
-                      Choose…
-                    </option>
-                    {countries.map((c) => (
-                      <option key={c.code} value={c.code}>
-                        {c.name}
+                  <>
+                    <select
+                      {...p}
+                      autoComplete="country"
+                      value={country}
+                      disabled={countryLocked}
+                      onChange={(e) => {
+                        setCountry(e.target.value)
+                        setState('')
+                      }}
+                    >
+                      <option value="" disabled>
+                        Choose…
                       </option>
-                    ))}
-                  </select>
+                      {countries.map((c) => (
+                        <option key={c.code} value={c.code}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                    {/* A disabled field isn't submitted, so the locked country is sent from here. */}
+                    {countryLocked && <input type="hidden" name="country" value={country} />}
+                    {countryLocked && (
+                      <p className="mt-2 text-xs text-muted">
+                        Set from your location. If it’s wrong,{' '}
+                        <Link
+                          href="/contact"
+                          className="text-primary underline-offset-2 hover:underline"
+                        >
+                          contact us
+                        </Link>
+                        .
+                      </p>
+                    )}
+                  </>
                 )}
               </Field>
               <Field
@@ -652,6 +677,7 @@ export function CheckoutDialog({
                 <input
                   type="checkbox"
                   name="acceptTerms"
+                  aria-required
                   aria-invalid={Boolean(errors.acceptTerms)}
                   aria-describedby={errors.acceptTerms ? 'checkout-acceptTerms-error' : undefined}
                   className="mt-0.5 size-4 shrink-0 accent-primary"
@@ -666,7 +692,7 @@ export function CheckoutDialog({
                     target="_blank"
                     className="font-semibold text-primary underline-offset-2 hover:underline"
                   >
-                    Terms of Service
+                    Terms and Conditions
                   </Link>{' '}
                   and{' '}
                   <Link
@@ -676,7 +702,7 @@ export function CheckoutDialog({
                   >
                     Privacy Policy
                   </Link>
-                  .
+                  .<RequiredMark />
                 </span>
               </label>
               <p id="checkout-acceptTerms-error" className="mt-2 text-sm text-accent empty:hidden">

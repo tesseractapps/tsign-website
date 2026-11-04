@@ -4,8 +4,8 @@ import { createSign } from 'node:crypto'
 
 /**
  * Salesforce integration: after a successful checkout, the Stripe webhook forwards the event to an
- * Apex REST endpoint, and later subscription changes (cancelled, renewed, payment failed…) to a
- * second one once Salesforce provides it. Authentication is the OAuth 2.0 JWT bearer flow with an External Client App:
+ * Apex REST endpoint (the first buy). Renewal payments (POST) and subscription changes (PATCH) go
+ * as small JSON objects to a second endpoint (`lib/salesforce-events.ts`). Authentication is the OAuth 2.0 JWT bearer flow with an External Client App:
  * we sign a short-lived JWT with our private key (Salesforce holds the matching certificate) and
  * exchange it for an access token. No user interaction, and the key never leaves the server.
  *
@@ -17,8 +17,9 @@ import { createSign } from 'node:crypto'
  *   SALESFORCE_APEX_PATH      optional, defaults to /services/apexrest/stripe/v2/
  *   SALESFORCE_DUPLICATE_PATH optional, defaults to /services/apexrest/user/checkDuplicate/
  *   SALESFORCE_ACTIVE_USER_PATH optional, defaults to /services/apexrest/user/checkActiveUser/
- *   SALESFORCE_STATUS_PATH    where subscription changes go (an Apex path or a full https URL in the
- *                             same org). Not set: they aren't sent.
+ *   SALESFORCE_STATUS_PATH    optional, defaults to /services/apexrest/user/updateCancelSubscription/:
+ *                             renewal payments (POST) and subscription changes (PATCH). An Apex
+ *                             path or a full https URL in the same org.
  */
 
 type Token = { accessToken: string; instanceUrl: string; expires: number }
@@ -48,14 +49,19 @@ function config() {
       process.env.SALESFORCE_DUPLICATE_PATH || '/services/apexrest/user/checkDuplicate/',
     activeUserPath:
       process.env.SALESFORCE_ACTIVE_USER_PATH || '/services/apexrest/user/checkActiveUser/',
-    statusPath: process.env.SALESFORCE_STATUS_PATH?.trim() || null,
+    statusPath:
+      process.env.SALESFORCE_STATUS_PATH?.trim() ||
+      '/services/apexrest/user/updateCancelSubscription/',
   }
 }
 
 export const salesforceConfigured = () => config() !== null
 
-/** Whether subscription changes are sent: Salesforce is set up and has given us their endpoint. */
-export const salesforceStatusConfigured = () => Boolean(config()?.statusPath)
+/** Where each event goes, for the Salesforce log. */
+export const salesforcePaths = () => {
+  const settings = config()
+  return { signup: settings?.apexPath ?? '', status: settings?.statusPath ?? '' }
+}
 
 const base64url = (value: string | Buffer) => Buffer.from(value).toString('base64url')
 
@@ -133,38 +139,64 @@ async function callSalesforce(path: string, init: RequestInit, timeoutMs: number
   throw new Error('unreachable')
 }
 
-/** Posts a Stripe event's JSON. Throws on failure, so the webhook fails and Stripe redelivers it. */
-async function postEvent(path: string, stripeEventJson: string) {
-  const res = await callSalesforce(
-    path,
-    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: stripeEventJson },
-    20_000,
-  )
-  if (!res.ok) {
-    const detail = (await res.text().catch(() => '')).slice(0, 500)
-    throw new Error(`Salesforce Apex call failed (${res.status}): ${detail}`)
+/** Salesforce's reply to a call, kept in the Salesforce log. */
+export type SalesforceReply = { status: number; body: string }
+
+/** A call Salesforce refused or failed; carries its reply for the log. */
+export class SalesforceError extends Error {
+  constructor(
+    message: string,
+    readonly reply?: SalesforceReply,
+  ) {
+    super(message)
+    this.name = 'SalesforceError'
   }
 }
 
-/** Posts a successful checkout (the Stripe event, with plan and subscription details) to Apex. */
-export async function sendToSalesforce(stripeEventJson: string): Promise<void> {
+/** Sends JSON. Throws on failure, so the webhook fails and Stripe redelivers the event. */
+async function sendJson(
+  path: string,
+  method: 'POST' | 'PATCH',
+  json: string,
+): Promise<SalesforceReply> {
+  const res = await callSalesforce(
+    path,
+    { method, headers: { 'Content-Type': 'application/json' }, body: json },
+    20_000,
+  )
+  const reply = { status: res.status, body: (await res.text().catch(() => '')).slice(0, 2000) }
+  if (!res.ok) {
+    throw new SalesforceError(
+      `Salesforce Apex call failed (${res.status}): ${reply.body.slice(0, 500)}`,
+      reply,
+    )
+  }
+  return reply
+}
+
+function settingsOrThrow() {
   const settings = config()
-  if (!settings) throw new Error('Salesforce is not configured')
-  await postEvent(settings.apexPath, stripeEventJson)
+  if (!settings) throw new SalesforceError('Salesforce is not configured')
+  return settings
+}
+
+/** Event 1: a successful checkout (the Stripe event, with plan and subscription details). */
+export async function sendToSalesforce(stripeEventJson: string) {
+  return sendJson(settingsOrThrow().apexPath, 'POST', stripeEventJson)
+}
+
+/** Event 2: a renewal or trial-conversion payment (`SALESFORCE_STATUS_PATH`, POST). */
+export async function sendSubscriptionPayment(details: object) {
+  return sendJson(settingsOrThrow().statusPath, 'POST', JSON.stringify(details))
+}
+
+/** Event 3: a subscription change: cancelled, resumed, paused, plan or seats (PATCH). */
+export async function sendSubscriptionUpdate(details: object) {
+  return sendJson(settingsOrThrow().statusPath, 'PATCH', JSON.stringify(details))
 }
 
 /**
- * Posts a subscription change (the Stripe event, with the same plan and subscription details as a
- * checkout, as they are now) to `SALESFORCE_STATUS_PATH`.
- */
-export async function sendStatusToSalesforce(stripeEventJson: string): Promise<void> {
-  const settings = config()
-  if (!settings?.statusPath) throw new Error('SALESFORCE_STATUS_PATH is not set')
-  await postEvent(settings.statusPath, stripeEventJson)
-}
-
-/**
- * Whether a T-Sign account already uses this email (the Apex duplicate check, which ignores case).
+ * Whether a T sign account already uses this email (the Apex duplicate check, which ignores case).
  * Throws when Salesforce can't answer; callers decide what that means for the visitor.
  */
 export async function checkEmailExists(email: string): Promise<boolean> {
@@ -189,7 +221,7 @@ export type AccountStatus = 'active' | 'inactive' | 'not_found'
 const inactiveWords = ['inactive', 'deactivated', 'disabled', 'suspended', 'frozen', 'locked']
 
 /**
- * Whether the email has an active T-Sign account (Apex `/user/checkActiveUser/`, by email).
+ * Whether the email has an active T sign account (Apex `/user/checkActiveUser/`, by email).
  * Apex answers 200 `{ status: "success", firstName, lastName, message }` for an active user, and
  * 404 `{ status: "not_found", message }` when there's no active user (inactive or no account at
  * all). An `inactive`-style status or an `active`/`isActive` boolean are read too. Throws when
@@ -215,8 +247,9 @@ export async function checkActiveUser(
   }
   const status = typeof data.status === 'string' ? data.status.trim().toLowerCase() : ''
   const name =
-    [data.firstName, data.lastName].filter((part) => typeof part === 'string' && part.trim()).join(' ') ||
-    null
+    [data.firstName, data.lastName]
+      .filter((part) => typeof part === 'string' && part.trim())
+      .join(' ') || null
   // A 404 with `not_found` is Apex's answer, not a missing endpoint (that has no `status`).
   if (status === 'not_found' || status === 'notfound') return { status: 'not_found', name: null }
   if (res.ok) {

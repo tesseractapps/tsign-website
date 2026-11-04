@@ -30,7 +30,7 @@ function Themed({
       </style>
       <Image
         src={light}
-        alt="Tsign"
+        alt="T sign"
         width={width}
         height={height}
         unoptimized
@@ -39,7 +39,7 @@ function Themed({
       />
       <Image
         src={dark}
-        alt="Tsign"
+        alt="T sign"
         width={width}
         height={height}
         unoptimized
@@ -52,12 +52,12 @@ function Themed({
 
 /** Login and create-first-user screens. */
 export function Logo() {
-  return <Themed light="/assets/logo.svg" dark="/assets/logo-white.svg" width={234} height={100} />
+  return <Themed light="/assets/logo.png" dark="/assets/logo-white.png" width={236} height={100} />
 }
 
 /** Navigation and breadcrumb icon. */
 export function Icon() {
   return (
-    <Themed light="/assets/favicon.svg" dark="/assets/logo-mark-white.svg" width={28} height={28} />
+    <Themed light="/assets/favicon.png" dark="/assets/logo-mark-white.png" width={28} height={28} />
   )
 }

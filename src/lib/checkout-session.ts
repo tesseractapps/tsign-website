@@ -121,6 +121,14 @@ export function createSubscriptionCheckout({
     // Business tax ID for invoices. Checkout skips this step when the customer already has the tax
     // IDs from our form, and asks for one when it doesn't (no identifier given, or Stripe rejected it).
     ...(isOrganisation && { tax_id_collection: { enabled: true } }),
+    // The full T sign logo and name on the payment page, instead of the account's branding (the
+    // Tesseract icon). Stripe fetches the logo itself, so only from a public https address.
+    branding_settings: {
+      display_name: site.name,
+      ...(site.url.startsWith('https://') && {
+        logo: { type: 'url', url: `${site.url}/assets/logo.png` },
+      }),
+    },
     client_reference_id: String(checkoutRequestId),
     metadata,
     subscription_data: {

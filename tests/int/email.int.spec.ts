@@ -25,11 +25,28 @@ describe('renderEmail', () => {
       },
       key: 'contactConfirmation',
       values: { name: 'Olivia Hart' },
-      footer: 'Small print',
+      settings: { footer: 'Small print', supportEmail: 'help@example.com' },
     })
     expect(email.subject).toBe('Hi Olivia Hart')
     expect(email.html).toContain('Thanks, Olivia Hart!')
     expect(email.html).toContain('Small print')
+  })
+
+  it('ends with the no-reply notice, the support address and the website', () => {
+    const email = renderEmail({
+      template: null,
+      key: 'verificationCode',
+      values: { code: '123456', minutes: '10' },
+      settings: { supportEmail: 'help@example.com' },
+    })
+    expect(email.html).toContain('automatically generated email. Please do not reply')
+    expect(email.html).toContain('<a href="mailto:help@example.com"')
+    expect(email.text).toContain('For any issues, write to help@example.com.')
+    expect(email.html).toMatch(/<a href="https?:\/\/[^"]+"[^>]*>[^<]+<\/a><\/td>/)
+    // The team's alert can be replied to (the reply goes to the visitor), so it has no notice.
+    const alert = renderEmail({ template: null, key: 'contactAlert', values: sampleEmailValues })
+    expect(alert.html).not.toContain('do not reply')
+    expect(alert.html).toContain('For any issues, write to')
   })
 
   it('escapes what the sender typed and keeps their line breaks', () => {

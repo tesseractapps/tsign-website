@@ -76,6 +76,7 @@ export interface Config {
     currencies: Currency;
     customers: Customer;
     'checkout-requests': CheckoutRequest;
+    'salesforce-log': SalesforceLog;
     'contact-submissions': ContactSubmission;
     'email-templates': EmailTemplate;
     'email-verifications': EmailVerification;
@@ -97,6 +98,7 @@ export interface Config {
     currencies: CurrenciesSelect<false> | CurrenciesSelect<true>;
     customers: CustomersSelect<false> | CustomersSelect<true>;
     'checkout-requests': CheckoutRequestsSelect<false> | CheckoutRequestsSelect<true>;
+    'salesforce-log': SalesforceLogSelect<false> | SalesforceLogSelect<true>;
     'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     'email-templates': EmailTemplatesSelect<false> | EmailTemplatesSelect<true>;
     'email-verifications': EmailVerificationsSelect<false> | EmailVerificationsSelect<true>;
@@ -755,7 +757,35 @@ export interface Media {
 export interface Page {
   id: number;
   title: string;
+  /**
+   * One line for search results and link previews.
+   */
   summary?: string | null;
+  /**
+   * Shown under the title. Empty: the date of the last save.
+   */
+  effectiveDate?: string | null;
+  /**
+   * Shown under the title, e.g. "T sign and tsign.com".
+   */
+  appliesTo?: string | null;
+  /**
+   * Short facts above the introduction, e.g. Product: T sign.
+   */
+  details?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The opening paragraph.
+   */
+  intro?: string | null;
+  /**
+   * Each Heading 2 starts a numbered section and appears in "On this page" (don't type the number). A paragraph that starts with bold text ending in a colon ("Free trial:") is shown as a highlighted term. A quote is shown as a box, for contact details.
+   */
   content?: {
     root: {
       type: string;
@@ -1356,6 +1386,59 @@ export interface CheckoutRequest {
   createdAt: string;
 }
 /**
+ * What the site sent to Salesforce: 1 the first buy, 2 each renewal payment, 3 each subscription change. Failed sends are retried by Stripe for about 3 days.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "salesforce-log".
+ */
+export interface SalesforceLog {
+  id: number;
+  event: 'signup' | 'payment' | 'subscription';
+  status: 'sending' | 'sent' | 'failed' | 'covered';
+  attempts?: number | null;
+  /**
+   * What makes this message unique, so it is never sent twice.
+   */
+  key: string;
+  email?: string | null;
+  stripeSubscriptionId?: string | null;
+  stripeEventId?: string | null;
+  method?: string | null;
+  path?: string | null;
+  responseStatus?: number | null;
+  /**
+   * What was sent.
+   */
+  request?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Salesforce’s reply.
+   */
+  response?: string | null;
+  error?: string | null;
+  /**
+   * The subscription as Salesforce knows it after this message (events 1 and 3).
+   */
+  state?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contact-submissions".
  */
@@ -1529,6 +1612,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'checkout-requests';
         value: number | CheckoutRequest;
+      } | null)
+    | ({
+        relationTo: 'salesforce-log';
+        value: number | SalesforceLog;
       } | null)
     | ({
         relationTo: 'contact-submissions';
@@ -1866,6 +1953,16 @@ export interface IndustriesSelect<T extends boolean = true> {
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
   summary?: T;
+  effectiveDate?: T;
+  appliesTo?: T;
+  details?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  intro?: T;
   content?: T;
   slug?: T;
   hidden?: T;
@@ -2019,6 +2116,28 @@ export interface CheckoutRequestsSelect<T extends boolean = true> {
   stripeSessionId?: T;
   stripeCustomerId?: T;
   stripeSubscriptionId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "salesforce-log_select".
+ */
+export interface SalesforceLogSelect<T extends boolean = true> {
+  event?: T;
+  status?: T;
+  attempts?: T;
+  key?: T;
+  email?: T;
+  stripeSubscriptionId?: T;
+  stripeEventId?: T;
+  method?: T;
+  path?: T;
+  responseStatus?: T;
+  request?: T;
+  response?: T;
+  error?: T;
+  state?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2181,11 +2300,18 @@ export interface TrustBlock {
   hidden?: boolean | null;
   logosHeading?: string | null;
   /**
-   * Customer names shown in the logo strip.
+   * Client logos shown in the strip. The site shows only the image, with the name as its alt text; a logo without an image shows the name instead.
    */
   logos?:
     | {
+        /**
+         * The client’s name, read out by screen readers.
+         */
         name: string;
+        /**
+         * A transparent PNG or SVG works best.
+         */
+        logo?: (number | null) | Media;
         id?: string | null;
       }[]
     | null;
@@ -2442,7 +2568,7 @@ export interface Seo {
    */
   allowIndexing?: boolean | null;
   /**
-   * Appended to page titles: “Pricing | T-Sign”.
+   * Appended to page titles: “Pricing | T sign”.
    */
   siteName?: string | null;
   /**
@@ -2511,7 +2637,15 @@ export interface Seo {
 export interface EmailSetting {
   id: number;
   /**
-   * Small print at the bottom of every email.
+   * The first line of the footer. Left out of the contact alert to the team, whose replies go to the person who wrote in.
+   */
+  noReplyNotice?: string | null;
+  /**
+   * Shown as "For any issues, write to …".
+   */
+  supportEmail?: string | null;
+  /**
+   * Small print under those, followed by a link to the website (its address comes from SITE_URL).
    */
   footer?: string | null;
   updatedAt?: string | null;
@@ -2558,6 +2692,7 @@ export interface TrustBlockSelect<T extends boolean = true> {
     | T
     | {
         name?: T;
+        logo?: T;
         id?: T;
       };
   badgesHeading?: T;
@@ -2741,6 +2876,8 @@ export interface SeoSelect<T extends boolean = true> {
  * via the `definition` "email-settings_select".
  */
 export interface EmailSettingsSelect<T extends boolean = true> {
+  noReplyNotice?: T;
+  supportEmail?: T;
   footer?: T;
   updatedAt?: T;
   createdAt?: T;

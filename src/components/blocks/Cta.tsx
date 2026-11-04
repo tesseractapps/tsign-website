@@ -6,11 +6,11 @@ import { Reveal } from '@/components/ui/Reveal'
 import type { CtaBlock } from '@/payload-types'
 import { newTab } from '@/lib/links'
 
-/** "Already T-Signing? Sign in →": the sign-in path for existing users, kept quieter than the trial. */
+/** "Already T signing? Sign in →": the sign-in path for existing users, kept quieter than the trial. */
 function SignInLine({ dark }: { dark?: boolean }) {
   return (
     <p className={dark ? 'text-white/70' : 'text-body'}>
-      Already T-Signing?{' '}
+      Already T signing?{' '}
       <Link
         href="/sign-in"
         {...newTab}

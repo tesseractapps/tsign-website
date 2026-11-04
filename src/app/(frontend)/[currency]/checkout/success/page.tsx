@@ -41,7 +41,7 @@ function describe(state: State, date: (value: string) => string): { title: strin
       return state.trial
         ? {
             title: 'Your trial won’t continue',
-            text: `You've cancelled, so you won't be charged. You can keep using T-Sign until ${date(state.until)}.`,
+            text: `You've cancelled, so you won't be charged. You can keep using T sign until ${date(state.until)}.`,
           }
         : {
             title: 'Your subscription is cancelled',
@@ -60,7 +60,7 @@ function describe(state: State, date: (value: string) => string): { title: strin
     case 'payment_issue':
       return {
         title: 'There’s a problem with your payment',
-        text: "We couldn't take your last payment. Update your payment method to keep using T-Sign.",
+        text: "We couldn't take your last payment. Update your payment method to keep using T sign.",
       }
     case 'processing':
       return {

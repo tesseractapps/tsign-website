@@ -27,7 +27,7 @@ type PreviewProps = { mascots?: boolean }
 
 /**
  * Small product UI previews for CMS blocks, all in the shared `Frame`.
- * They're illustrations of real T-Sign screens with sample data, so they're hidden from
+ * They're illustrations of real T sign screens with sample data, so they're hidden from
  * assistive tech and described by the surrounding copy instead.
  */
 
@@ -205,7 +205,7 @@ function ChoicePreview() {
 }
 
 function SentPreview() {
-  const recipients = ['Claire Donovan', 'Jun Chen', 'Hannah Brooks']
+  const recipients = ['Emma Wilson', 'James Carter', 'Sophie Turner']
   return (
     <Frame>
       <div className="flex flex-col items-center py-2 text-center">
@@ -389,7 +389,7 @@ function SignHerePreview() {
               markers[1].field,
             )}
           >
-            Landlord signature (Mateo Ruiz)
+            Landlord signature (James Carter)
           </div>
         </div>
         <div className="flex items-center justify-between rounded-xl bg-surface px-4 py-2.5 text-xs">
@@ -402,9 +402,9 @@ function SignHerePreview() {
 }
 
 const people = [
-  { name: 'Claire Donovan', role: 'HR Manager', action: 'Signs' },
-  { name: 'Jun Chen', role: 'Candidate', action: 'Signs' },
-  { name: 'Hannah Brooks', role: 'Payroll', action: 'Gets a copy' },
+  { name: 'Emma Wilson', role: 'HR Manager', action: 'Signs' },
+  { name: 'James Carter', role: 'Candidate', action: 'Signs' },
+  { name: 'Sophie Turner', role: 'Payroll', action: 'Gets a copy' },
 ]
 
 function RecipientsPreview() {
@@ -443,9 +443,9 @@ function RecipientsPreview() {
 
 function SigningOrderPreview({ mascots }: PreviewProps) {
   const steps = [
-    { name: 'Claire Donovan', note: 'Signed 09:16', state: 'done' },
-    { name: 'Jun Chen', note: 'Signing now', state: 'active' },
-    { name: 'Hannah Brooks', note: 'Gets a copy when complete', state: 'waiting' },
+    { name: 'Emma Wilson', note: 'Signed 09:16', state: 'done' },
+    { name: 'James Carter', note: 'Signing now', state: 'active' },
+    { name: 'Sophie Turner', note: 'Gets a copy when complete', state: 'waiting' },
   ]
   return (
     <Frame
@@ -494,9 +494,9 @@ function SigningOrderPreview({ mascots }: PreviewProps) {
 
 function ParallelPreview() {
   const signers = [
-    { name: 'Isabel Moreau', state: 'Signed' },
-    { name: 'Daniel Okafor', state: 'Signed' },
-    { name: 'Sofia Lindqvist', state: 'Viewing' },
+    { name: 'Emma Wilson', state: 'Signed' },
+    { name: 'James Carter', state: 'Signed' },
+    { name: 'Sophie Turner', state: 'Viewing' },
   ]
   return (
     <Frame title="Board resolution.pdf" status="All at once">
@@ -616,7 +616,7 @@ function StatusPreview({ mascots }: PreviewProps) {
 
 function RemindersPreview() {
   const events = [
-    { icon: Mail, label: 'Sent to Mateo Ruiz', time: 'Mon 09:00' },
+    { icon: Mail, label: 'Sent to James Carter', time: 'Mon 09:00' },
     { icon: Bell, label: 'Reminder sent by you', time: 'Wed 14:20' },
     { icon: Clock, label: 'Automatic reminder: expires in 2 days', time: 'Fri 09:00' },
   ]
@@ -652,10 +652,10 @@ function RemindersPreview() {
 
 function AuditPreview() {
   const events = [
-    { icon: Mail, label: 'Sent to Claire Donovan', time: '09:02' },
-    { icon: Eye, label: 'Viewed by Claire Donovan', time: '09:14' },
-    { icon: PenLine, label: 'Signed by Claire Donovan', time: '09:16' },
-    { icon: Bell, label: 'Reminder sent to Jun Chen', time: '13:40' },
+    { icon: Mail, label: 'Sent to Emma Wilson', time: '09:02' },
+    { icon: Eye, label: 'Viewed by Emma Wilson', time: '09:14' },
+    { icon: PenLine, label: 'Signed by Emma Wilson', time: '09:16' },
+    { icon: Bell, label: 'Reminder sent to James Carter', time: '13:40' },
     { icon: Check, label: 'Completed by all parties', time: '15:05' },
   ]
   return (
@@ -709,7 +709,7 @@ function CertificatePreview() {
         </div>
       </dl>
       <ul className="mt-5 space-y-2 border-t border-line pt-4">
-        {['Isabel Moreau', 'Daniel Okafor'].map((name, i) => (
+        {['Emma Wilson', 'James Carter'].map((name, i) => (
           <li key={name} className="flex items-center gap-3 text-xs">
             <Avatar name={name} className={markers[i].chip} />
             <span className="min-w-0 flex-1 font-medium text-navy">{name}</span>
@@ -759,10 +759,9 @@ function TemplatesPreview() {
 
 function ContactsPreview() {
   const contacts = [
-    { name: 'Claire Donovan', email: 'claire@haldenco.com', tag: 'Client' },
-    { name: 'Mateo Ruiz', email: 'mateo.ruiz@mail.com', tag: 'Tenant' },
-    { name: 'Grace Liu', email: 'grace@brightwater.io', tag: 'Supplier' },
-    { name: 'Daniel Okafor', email: 'daniel@kestrel.co', tag: 'Client' },
+    { name: 'Emma Wilson', email: 'emma@haldenco.com', tag: 'Client' },
+    { name: 'James Carter', email: 'james.carter@mail.com', tag: 'Tenant' },
+    { name: 'Sophie Turner', email: 'sophie@brightwater.io', tag: 'Supplier' },
   ]
   return (
     <Frame>
@@ -812,7 +811,7 @@ const previews: Record<PreviewName, (props: PreviewProps) => ReactNode> = {
 }
 
 /**
- * `mascots` adds the T-Sign mascots to the previews that have a part for them (signing order,
+ * `mascots` adds the T sign mascots to the previews that have a part for them (signing order,
  * status). Only the home Journey turns it on, so the mascots stay rare.
  */
 export function Preview({ name, mascots }: { name?: string | null } & PreviewProps) {

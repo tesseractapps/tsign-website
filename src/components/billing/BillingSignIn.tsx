@@ -126,7 +126,7 @@ export function BillingSignIn() {
       noValidate
     >
       <label htmlFor="billing-code" className="text-sm text-body">
-        If <strong className="text-navy">{email.trim()}</strong> has a T-Sign subscription,
+        If <strong className="text-navy">{email.trim()}</strong> has a T sign subscription,
         we&apos;ve sent it a {CODE_LENGTH}-digit code. It expires in 10 minutes.
       </label>
       <input

@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronDown, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 
@@ -9,6 +9,7 @@ import { enquiryTypes, isEnquiryType } from '@/lib/contact'
 
 import { Button } from './ui/Button'
 import { Mascot } from './ui/Mascot'
+import { RequiredMark, RequiredNote } from './ui/Required'
 
 type Field = 'name' | 'email' | 'enquiryType' | 'message'
 type Errors = Partial<Record<Field, string>>
@@ -104,9 +105,11 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
+      <RequiredNote className="sm:col-span-2" />
       <div>
         <label htmlFor="name" className={labelClass}>
           Name
+          <RequiredMark />
         </label>
         <input
           id="name"
@@ -115,6 +118,7 @@ export function ContactForm() {
           placeholder="Your name…"
           aria-invalid={Boolean(errors.name)}
           aria-describedby={describedBy('name')}
+          aria-required
           className={fieldClass(errors.name)}
         />
         <FieldError id="name-error" message={errors.name} />
@@ -122,6 +126,7 @@ export function ContactForm() {
       <div>
         <label htmlFor="email" className={labelClass}>
           Email
+          <RequiredMark />
         </label>
         <input
           id="email"
@@ -133,6 +138,7 @@ export function ContactForm() {
           placeholder="name@company.com"
           aria-invalid={Boolean(errors.email)}
           aria-describedby={describedBy('email')}
+          aria-required
           className={fieldClass(errors.email)}
         />
         <FieldError id="email-error" message={errors.email} />
@@ -153,39 +159,33 @@ export function ContactForm() {
       <div>
         <label htmlFor="enquiryType" className={labelClass}>
           Enquiry Type
+          <RequiredMark />
         </label>
-        <div className="relative">
-          <select
-            id="enquiryType"
-            name="enquiryType"
-            defaultValue=""
-            aria-invalid={Boolean(errors.enquiryType)}
-            aria-describedby={describedBy('enquiryType')}
-            className={cn(
-              fieldClass(errors.enquiryType),
-              'cursor-pointer appearance-none pr-11 invalid:text-muted',
-            )}
-            required
-          >
-            <option value="" disabled>
-              Choose a topic…
+        <select
+          id="enquiryType"
+          name="enquiryType"
+          defaultValue=""
+          aria-invalid={Boolean(errors.enquiryType)}
+          aria-describedby={describedBy('enquiryType')}
+          aria-required
+          className={cn(fieldClass(errors.enquiryType), 'invalid:text-muted')}
+          required
+        >
+          <option value="" disabled>
+            Choose a topic…
+          </option>
+          {enquiryTypes.map((type) => (
+            <option key={type} value={type} className="text-navy">
+              {type}
             </option>
-            {enquiryTypes.map((type) => (
-              <option key={type} value={type} className="text-navy">
-                {type}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute top-1/2 right-4 mt-1 size-4 -translate-y-1/2 text-muted"
-            aria-hidden
-          />
-        </div>
+          ))}
+        </select>
         <FieldError id="enquiryType-error" message={errors.enquiryType} />
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="message" className={labelClass}>
           Message
+          <RequiredMark />
         </label>
         <textarea
           id="message"
@@ -194,6 +194,7 @@ export function ContactForm() {
           placeholder="How can we help? A little detail lets us reply with the right answer…"
           aria-invalid={Boolean(errors.message)}
           aria-describedby={describedBy('message')}
+          aria-required
           className={fieldClass(errors.message)}
         />
         <FieldError id="message-error" message={errors.message} />

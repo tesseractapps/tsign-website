@@ -31,19 +31,19 @@ export const emailTemplates = {
     subject: 'We’ve received your message',
     body: [
       '## Thanks for getting in touch, {name}',
-      'We’ve received your message about {enquiryType}, and someone from the Tsign team will get back to you soon.',
+      'We’ve received your message about {enquiryType}, and someone from the T sign team will get back to you soon.',
       'For your records, here’s what you sent:',
       '{message}',
-      'The Tsign team',
+      'The T sign team',
     ],
   },
   verificationCode: {
     label: 'Sign-up verification code',
     to: 'person',
     placeholders: ['email', 'code', 'minutes'],
-    subject: '{code} is your Tsign verification code',
+    subject: '{code} is your T sign verification code',
     body: [
-      'Your Tsign verification code is:',
+      'Your T sign verification code is:',
       '{code}',
       'It expires in {minutes} minutes.',
       'If you didn’t request this, you can ignore this email.',
@@ -53,9 +53,9 @@ export const emailTemplates = {
     label: 'Billing sign-in code',
     to: 'person',
     placeholders: ['email', 'code', 'minutes'],
-    subject: '{code} is your Tsign billing sign-in code',
+    subject: '{code} is your T sign billing sign-in code',
     body: [
-      'Use this code to sign in and manage your Tsign billing:',
+      'Use this code to sign in and manage your T sign billing:',
       '{code}',
       'It expires in {minutes} minutes.',
       'If you didn’t try to sign in, you can ignore this email. Nobody can see your billing without this code.',
@@ -73,7 +73,10 @@ export const emailTemplateKeys = Object.keys(emailTemplates) as EmailTemplateKey
 
 export const defaultEmailBody = (key: EmailTemplateKey) => richText([...emailTemplates[key].body])
 
-export const defaultEmailFooter = 'Tsign · Sign it. Sort it. Move on.'
+export const defaultEmailFooter = 'T sign · Sign it. Sort it. Move on.'
+export const defaultNoReplyNotice =
+  'This is an automatically generated email. Please do not reply to it.'
+export const defaultSupportEmail = 'support@tsignapp.com'
 
 /** Sample values for the CMS preview and test emails. */
 export const sampleEmailValues: Record<string, string> = {

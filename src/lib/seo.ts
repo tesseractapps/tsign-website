@@ -30,7 +30,7 @@ type PageSeo = {
   title?: string | null
   description?: string | null
   image?: Image
-  /** Use `title` as the full title, without the "| T-Sign" suffix (the home page). */
+  /** Use `title` as the full title, without the "| T sign" suffix (the home page). */
   absoluteTitle?: boolean
   openGraph?:
     { type: 'website' } | { type: 'article'; publishedTime?: string; modifiedTime?: string }
@@ -54,7 +54,7 @@ export async function pageMetadata({
 
   const metaTitle = meta?.title || undefined
   const pageTitle = title || undefined
-  // A title that already names the brand ("T-Sign Pricing | …") is used as is, not suffixed again.
+  // A title that already names the brand ("T sign Pricing | …") is used as is, not suffixed again.
   const brand = seo.siteName ?? site.name
   const fullTitle =
     metaTitle ??

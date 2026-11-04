@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import React from 'react'
 
+import { Analytics } from '@/components/Analytics'
+import { gaMeasurementId } from '@/lib/analytics'
 import { mediaSrc } from '@/lib/media'
 import { getSeo } from '@/lib/payload'
 import { ogImageUrl } from '@/lib/seo'
@@ -10,6 +12,9 @@ import { site } from '@/lib/site'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+
+/** Google Analytics, with consent where the visitor's country needs it. Public site only. */
+const gaId = gaMeasurementId()
 
 /** Site-wide defaults from the SEO global. Pages override them through `pageMetadata` (lib/seo.ts). */
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     openGraph: { type: 'website', siteName: name, title, description, images: [image] },
     twitter: { card: 'summary_large_image', ...(seo.twitterHandle && { site: seo.twitterHandle }) },
-    icons: { icon: '/assets/favicon.svg', apple: '/assets/logo-mark.png' },
+    icons: { icon: '/assets/favicon.png', apple: '/assets/logo-mark.png' },
     ...(seo.allowIndexing === false && { robots: { index: false, follow: false } }),
   }
 }
@@ -46,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        {gaId && <Analytics gaId={gaId} />}
       </body>
     </html>
   )

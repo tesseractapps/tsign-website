@@ -1,8 +1,8 @@
-# T-Sign marketing website
+# T sign marketing website
 
-Marketing site for **T-Sign**, a document e-signing app. It's built with Next.js 16, Payload CMS 3 (running inside the same app), PostgreSQL (Neon for dev, self-hosted on EC2 for production), Tailwind CSS v4 and Stripe Checkout. Visitors start a 7-day free trial or buy a plan, and Stripe webhooks record each customer and subscription in Payload.
+Marketing site for **T sign**, a document e-signing app. It's built with Next.js 16, Payload CMS 3 (running inside the same app), PostgreSQL (Neon for dev, self-hosted on EC2 for production), Tailwind CSS v4 and Stripe Checkout. Visitors start a 7-day free trial or buy a plan, and Stripe webhooks record each customer and subscription in Payload.
 
-The display name on the website is **T-Sign**. Code, emails, Stripe products and the admin use **Tsign**.
+The brand is written **T sign** (capital T, space, small s) everywhere it's shown: the website, emails, the CMS, Stripe and docs. Code identifiers use `tsign` (cookies, metadata, file names).
 
 ## Pages
 
@@ -14,7 +14,7 @@ The display name on the website is **T-Sign**. Code, emails, Stripe products and
 | `/industries/{slug}` | 15 industry pages | Industries collection (blocks) |
 | `/pricing` | Plans, trial terms, comparison, billing FAQ | Code, plus the Plans collection |
 | `/start-free-trial` | Trial entry: plan cards with trial buttons only | Code, plus the Plans collection |
-| `/sign-in` | Redirects to the T-Sign app (`APP_URL`) | Code |
+| `/sign-in` | Redirects to the T sign app (`APP_URL`) | Code |
 | `/privacy`, `/terms` | Legal pages (placeholders, need legal review) | Pages collection |
 | `/billing` | Customers sign in with an emailed code to see their subscriptions, card and invoices, update the card or cancel. Not indexed, never cached | Code, plus Stripe |
 | `/contact` | Contact form (name, email, organisation, enquiry type, message), saved to Inbox → Contact submissions; alerts, recipients and wording in Inbox → Email templates | Code |
@@ -33,7 +33,7 @@ Pages, product pages and industries each have a **Hide (draft)** switch in the s
 
 Local dev and Vercel share one database, so CMS edits made in either one appear in both. Payload's dev **schema push is off** (`push: false`). Schema changes go through committed migrations only (see [Changing the data model](#changing-the-data-model)). Each database records the migrations it has run, so a build applies only new ones. Never point `.env` at production.
 
-The production database starts empty: `npm run migrate`, `npm run seed` and `npm run stripe:setup` fill it, run once from a developer's machine through an SSH tunnel (`ssh -L 6543:127.0.0.1:5433 <user>@<server>`, then `DATABASE_URL=postgresql://tsign:<password>@127.0.0.1:6543/tsign` in that shell only). On EC2, `DATABASE_URL` and `DATABASE_URL_UNPOOLED` are the same local address, since there's no connection pooler. The hosting plan covers installing it and the nightly backups to S3.
+The production database starts empty: `npm run migrate`, `npm run seed` and `npm run stripe:setup` fill it, run once on the server by the infra team during the first deployment (the hosting plan has the steps). On EC2, `DATABASE_URL` and `DATABASE_URL_UNPOOLED` are the same local address, since there's no connection pooler. The hosting plan covers installing it and the nightly backups to S3.
 
 ## Local setup
 
@@ -113,7 +113,7 @@ Prices are monthly or yearly. Yearly is shown per month and billed as 12 × that
 - **Email verification:** the form's email needs a 6-digit code first. `/api/verify-email` emails the code through the email relay and stores only an HMAC of it. Without the relay settings, the code is only printed to the server console, so **checkout can't be completed on a deployment without them**.
 - **Webhook:** `/api/stripe/webhook` verifies the signature, re-fetches the subscription, and upserts `customers` by `stripeCustomerId`. That includes the plan, interval, status, trial end and number of seats. It also moves the `checkout-requests` entry to `completed`, `processing`, `failed` or `expired`.
 - **After checkout:** `/checkout/success` shows the trial end date or a purchase confirmation. Its "Manage billing" opens the Stripe Customer Portal straight away for 24 hours (from the checkout cookie).
-- **Billing page (`/billing`):** customers sign in with their billing email and a 6-digit code (`/api/billing/code`, `/api/billing/verify`; the "Billing sign-in code" email template, default wording until one is made). The answer is the same whether or not the email is a customer's, and only customers get a code. Sign-in lasts 30 minutes (a signed HttpOnly cookie holding only the email). The page reads Stripe live: each subscription for that email (customers matched by email in `customers` and in Stripe) with its plan, team size, price, status, next payment and card, and the last 12 paid or due invoices. Its buttons open the Customer Portal at one step for that subscription (`/api/billing/portal`, which checks the subscription belongs to the signed-in email): update card, billing details (name, address, phone, tax ID, and renewing a cancelled subscription), or cancel at the end of the period. Plans, team size and the email can't be changed there (`ensurePortal` in `src/lib/stripe-account.ts`). Above the subscriptions, **Your T-Sign account** shows whether the email's account is active, from Salesforce (`GET SALESFORCE_ACTIVE_USER_PATH?email=…`, default `/services/apexrest/user/checkActiveUser/`). Apex answers 200 `{"status": "success", "firstName", "lastName", "message"}` for an active user (the page shows their name) and 404 `{"status": "not_found", "message"}` when there's no active user, inactive or missing alike. No active account shows support details: a link to `/contact` and, when set, the contact email from SEO → Organisation. If Salesforce can't answer, the section says the status couldn't be checked; without Salesforce settings it's left out.
+- **Billing page (`/billing`):** customers sign in with their billing email and a 6-digit code (`/api/billing/code`, `/api/billing/verify`; the "Billing sign-in code" email template, default wording until one is made). The answer is the same whether or not the email is a customer's, and only customers get a code. Sign-in lasts 30 minutes (a signed HttpOnly cookie holding only the email). The page reads Stripe live: each subscription for that email (customers matched by email in `customers` and in Stripe) with its plan, team size, price, status, next payment and card, and the last 12 paid or due invoices. Its buttons open the Customer Portal at one step for that subscription (`/api/billing/portal`, which checks the subscription belongs to the signed-in email): update card, billing details (name, address, phone, tax ID, and renewing a cancelled subscription), or cancel at the end of the period. Plans, team size and the email can't be changed there (`ensurePortal` in `src/lib/stripe-account.ts`). Above the subscriptions, **Your T sign account** shows whether the email's account is active, from Salesforce (`GET SALESFORCE_ACTIVE_USER_PATH?email=…`, default `/services/apexrest/user/checkActiveUser/`). Apex answers 200 `{"status": "success", "firstName", "lastName", "message"}` for an active user (the page shows their name) and 404 `{"status": "not_found", "message"}` when there's no active user, inactive or missing alike. No active account shows support details: a link to `/contact` and, when set, the contact email from SEO → Organisation. If Salesforce can't answer, the section says the status couldn't be checked; without Salesforce settings it's left out.
 
 ## Stripe (sandbox)
 
@@ -162,7 +162,11 @@ After a **successful checkout** (completed and paid, a trial with nothing to pay
 
 It runs after the website has recorded the checkout; if Salesforce fails, the webhook returns an error and Stripe redelivers the event (the website's own steps are safe to repeat).
 
-**Subscription changes** after checkout go to `SALESFORCE_STATUS_PATH` (an Apex path, or a full https URL in the same org), in the same format: the Stripe event (`customer.subscription.updated`, `.deleted`, `.paused` or `.resumed`) with the keys above in `data.object.metadata`, next to the checkout form's keys. They describe the subscription as it is now, not as the event left it, so a late or repeated delivery can't undo a newer change; `subscriptionStatus` (`trialing`, `active`, `past_due`, `unpaid`, `canceled`, `paused`…), `cancelAtPeriodEnd`/`cancelAt` and `currentPeriodEnd` are what Salesforce needs to keep the licence in step. `updated` events are only sent when the status, cancellation, trial, plan, team size or billing period changed (`isStatusChange` in `src/lib/salesforce-metadata.ts`). **This is ready but off:** until the Salesforce team gives us the endpoint and it's set, changes are only logged.
+**After checkout**, two more events go to `SALESFORCE_STATUS_PATH` (default `/services/apexrest/user/updateCancelSubscription/`, Apex `TSignUpdateCancelSubscriptionAPI`), each as a small JSON object (`src/lib/salesforce-metadata.ts`), not the Stripe event:
+- **Payment (POST),** on `invoice.paid` for renewals and the first charge after a trial (`billing_reason = subscription_cycle`; the first invoice is the checkout, and mid-period top-ups are skipped): `email`, `invoiceUrl`, `invoiceId`, `invoiceNumber`, `stripePriceId`, `subscriptionId`, `invoiceAmountPaid` (decimal text, e.g. `"24.00"`), `currency`, `currentPeriodStart`, `currentPeriodEnd` (ISO; the invoice line's period).
+- **Subscription change (PATCH),** on `customer.subscription.updated/deleted/paused/resumed` from anywhere (the portal, the Stripe dashboard, the API): `email`, `user_email`, `subscriptionId`, `customer`, `status`, `previous_status`, `cancel_at_period_end` (true whenever a cancellation is scheduled), `canceled_at`, `cancel_at`, `ended_at`, `start_date`, `current_period_start`, `current_period_end`, `trial_start`, `trial_end`, `renewed_at` (when it's active again after `past_due`, `unpaid`, `incomplete` or `paused`), `pause_collection`, `cancellation_reason`, `cancellation_feedback`, `cancellation_comment`, `stripePriceId`, `quantity`, `interval`, `currency`, `event_type`, `event_id`. Dates are Unix seconds. Sent only when the status, cancellation, trial end, pause, plan or team size differs from what Salesforce last got (renewal periods are the payment's job); a trial that just became paid isn't sent, since the payment covers it.
+
+Salesforce doesn't check for duplicates, so the site does: every message claims a unique key in **Billing → Salesforce log** before it's sent (`src/lib/salesforce-events.ts`), with what was sent, Salesforce's reply and any error. A failed send is retried by Stripe (about 3 days); payments and changes wait until the subscription's first buy has reached Salesforce.
 
 Authentication is the OAuth 2.0 **JWT bearer flow**: the server signs a JWT (RS256, expiring in 3 minutes, computed on each request) with `SALESFORCE_PRIVATE_KEY`, exchanges it at `SALESFORCE_LOGIN_URL/services/oauth2/token` for an access token, and caches the token for an hour (a 401 fetches a new one). Salesforce setup:
 
@@ -183,7 +187,8 @@ The GitHub repository [RameshAnnabhimoju/tsign-website](https://github.com/Rames
 - **Database:** `DATABASE_URL` and `DATABASE_URL_UNPOOLED` (the `development` branch).
 - **App:** `PAYLOAD_SECRET`, `SITE_URL` (the Vercel address) and `APP_URL`.
 - **Stripe:** `STRIPE_SECRET_KEY` (sandbox) and `STRIPE_WEBHOOK_SECRET`.
-- **Email:** `EMAIL_RELAY_URL`, `EMAIL_RELAY_API_KEY` and `EMAIL_RELAY_FROM` (the TesseractApps email relay; the sender must be registered and verified with it, `checkStatus` in `src/lib/email-relay.ts` reports whether it is). Without them, emails are only printed to the server console.
+- **Email:** `EMAIL_RELAY_URL`, `EMAIL_RELAY_API_KEY` and `EMAIL_RELAY_FROM` (the TesseractApps email relay; the sender must be registered and verified with it, `npm run email:status -- <email>` reports whether it is, and `npm run email:register` registers one). Without them, emails are only printed to the server console.
+- **Analytics:** `NEXT_PUBLIC_GA_ID` (optional, `G-…`) loads Google Analytics 4 on the public site, not the CMS (`src/components/Analytics.tsx`). Visitors from the EU, EEA and UK, or whose country can't be told, see a cookie banner at the bottom of the page and GA loads only after they accept; everyone else gets GA straight away. "Cookie settings" in the footer lets anyone change their choice (the `tsign_consent` cookie, 12 months). It's read at build time, so redeploy after changing it. Leave it unset to load nothing.
 
 Don't set `PAYLOAD_DB_DIRECT`.
 
@@ -196,7 +201,7 @@ Don't set `PAYLOAD_DB_DIRECT`.
 
 ### EC2 (production, planned)
 
-Requirements: Node 20.18+, PostgreSQL 18 on the same server, Apache (or nginx), pm2 or systemd, and a domain with HTTPS. The full plan for the infra team (CloudFront, Apache, PostgreSQL, S3, settings and releases) is the "T-Sign website hosting plan" doc.
+Requirements: Node 20.18+, PostgreSQL 18 on the same server, Apache (or nginx), pm2 or systemd, and a domain with HTTPS. The full plan for the infra team (CloudFront, Apache, PostgreSQL, S3, settings and releases) is the "T sign website hosting plan" doc.
 
 ```bash
 export NODE_ENV=production
@@ -242,8 +247,9 @@ If `migrate:create` stops to ask whether a new table or enum is a rename, split 
 | `seed:export` | Writes the database's current content to `seed/` |
 | `stripe:setup` | Creates Stripe products and prices and saves their IDs on the plans |
 | `stripe:listen` | Forwards Stripe webhooks to localhost (needs the Stripe CLI) |
+| `email:status -- <email>` | Whether an email is registered and confirmed as a sender with the email relay (read-only) |
+| `email:register -- <email> "<organisation>" "<display name>"` | Registers a sender with the email relay, which emails it a confirmation link; resends the link if it's registered but unconfirmed |
 | `migrate` / `migrate:create` | Applies or creates Payload migrations, using the direct connection |
 | `generate:types` | Regenerates the Payload TypeScript types |
 | `lint` / `typecheck` | ESLint and `tsc --noEmit` |
 | `test:int` / `test:e2e` | Vitest integration tests (need a database) and Playwright end-to-end tests (need the app running) |
-# tsign-website

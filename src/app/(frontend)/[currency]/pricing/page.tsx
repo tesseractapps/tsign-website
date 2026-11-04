@@ -79,7 +79,7 @@ const pricingFaqs = [
   {
     question: 'What currency will I be charged in?',
     answer:
-      'You’re charged in the currency for the country in your billing address where T-Sign offers one, otherwise in US dollars. The sign-up form shows the exact amount before you continue to payment. The currency on this page is for browsing prices only. Payments are processed securely by Stripe.',
+      'You’re charged in the currency for the country in your billing address where T sign offers one, otherwise in US dollars. The sign-up form shows the exact amount before you continue to payment. The currency on this page is for browsing prices only. Payments are processed securely by Stripe.',
   },
   {
     question: 'Are there document limits after upgrade?',
@@ -107,7 +107,7 @@ export default async function PricingPage({ params }: { params: Promise<{ curren
         align="center"
         label="Pricing"
         title="Simple pricing. Start free for 7 days."
-        description="Two options. One clear workflow. Choose Individual or Business and try T-Sign for 7 days before the paid subscription begins."
+        description="Two options. One clear workflow. Choose Individual or Business and try T sign for 7 days before the paid subscription begins."
         stats={[
           { value: '7 days', label: 'Free trial on both plans' },
           { value: currency.code, label: `Prices in ${currencyName(currency.code)}` },
@@ -137,7 +137,7 @@ export default async function PricingPage({ params }: { params: Promise<{ curren
               Try the workflow first.
             </h2>
             <p className="mt-4 text-lg leading-relaxed">
-              The 7-day trial lets you try the core T-Sign workflow before the paid subscription
+              The 7-day trial lets you try the core T sign workflow before the paid subscription
               starts.
             </p>
           </Reveal>
@@ -165,7 +165,7 @@ export default async function PricingPage({ params }: { params: Promise<{ curren
                 Available at launch
               </h2>
               <p className="measure text-lg leading-relaxed">
-                T-Sign onboarding is available in {countryList(launchCountries)}. Registration and
+                T sign onboarding is available in {countryList(launchCountries)}. Registration and
                 address fields adapt to the country you select.
               </p>
             </Reveal>
@@ -180,7 +180,7 @@ export default async function PricingPage({ params }: { params: Promise<{ curren
         block={{
           blockType: 'cta',
           variant: 'navy',
-          heading: 'Got a document? T-Sign it.',
+          heading: 'Got a document? T sign it.',
           body: 'Start your free 7-day trial. Set up takes minutes.',
         }}
       />

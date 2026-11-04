@@ -43,7 +43,7 @@ export const HeroBlock: Block = {
         { label: 'Split: text beside a product preview', value: 'split' },
         { label: 'Navy: dark band with a product preview', value: 'navy' },
         { label: 'Statement: large type, no preview', value: 'statement' },
-        { label: 'Showcase: centered, with the T-Sign intro film (home page)', value: 'showcase' },
+        { label: 'Showcase: centered, with the T sign intro film (home page)', value: 'showcase' },
       ],
       'Use one hero, as the first section.',
     ),
@@ -393,8 +393,31 @@ export const TrustBlock: Block = {
     {
       name: 'logos',
       type: 'array',
-      admin: { description: 'Customer names shown in the logo strip.' },
-      fields: [{ name: 'name', type: 'text', required: true }],
+      labels: { singular: 'Logo', plural: 'Logos' },
+      admin: {
+        description:
+          'Client logos shown in the strip. The site shows only the image, with the name as its alt text; a logo without an image shows the name instead.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'name',
+              type: 'text',
+              required: true,
+              admin: { description: 'The client’s name, read out by screen readers.' },
+            },
+            {
+              name: 'logo',
+              type: 'upload',
+              relationTo: 'media',
+              filterOptions: { mimeType: { contains: 'image' } },
+              admin: { description: 'A transparent PNG or SVG works best.' },
+            },
+          ],
+        },
+      ],
     },
     { name: 'badgesHeading', type: 'text' },
     { name: 'badgesIntro', type: 'textarea' },

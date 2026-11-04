@@ -3,17 +3,9 @@ import type Stripe from 'stripe'
 
 import { findPlanId, idOf, syncSubscription, updateCheckoutRequest } from '@/lib/billing'
 import { getPayloadClient } from '@/lib/payload'
-import {
-  salesforceConfigured,
-  salesforceStatusConfigured,
-  sendStatusToSalesforce,
-  sendToSalesforce,
-} from '@/lib/salesforce'
-import {
-  isStatusChange,
-  planAndSubscriptionMetadata,
-  withPlanAndSubscription,
-} from '@/lib/salesforce-metadata'
+import { salesforceConfigured } from '@/lib/salesforce'
+import { sendFirstBuy, sendPayment, sendSubscriptionChange } from '@/lib/salesforce-events'
+import { planAndSubscriptionMetadata, withPlanAndSubscription } from '@/lib/salesforce-metadata'
 import { getStripe } from '@/lib/stripe'
 
 /** Subscriptions retrieved for Salesforce: the invoice, and the amount in the subscription's currency. */
@@ -33,10 +25,32 @@ async function forSalesforce(
 }
 
 /**
+ * The customer's email, which Salesforce finds the organisation by: the Payload customer (just
+ * synced), else Stripe's customer.
+ */
+async function customerEmail(
+  payload: Awaited<ReturnType<typeof getPayloadClient>>,
+  subscription: Stripe.Subscription,
+) {
+  const customerId = idOf(subscription.customer)
+  if (!customerId) return ''
+  const { docs } = await payload.find({
+    collection: 'customers',
+    where: { stripeCustomerId: { equals: customerId } },
+    limit: 1,
+    depth: 0,
+  })
+  const saved = docs[0]?.email
+  if (saved && !saved.endsWith('@unknown.invalid')) return saved
+  const customer = await getStripe().customers.retrieve(customerId)
+  return customer.deleted ? '' : (customer.email ?? '')
+}
+
+/**
  * Stripe webhook: keeps the Payload `customers` collection in sync with subscriptions, and records
  * each checkout's outcome (completed, processing, failed, expired) on its `checkout-requests` entry.
- * A successful checkout is then forwarded to Salesforce (`lib/salesforce.ts`), and so are later
- * subscription changes once `SALESFORCE_STATUS_PATH` is set.
+ * Salesforce then gets three events (`lib/salesforce-events.ts`, each once, logged in
+ * Billing → Salesforce log): the first buy, each renewal payment, and each subscription change.
  */
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET
@@ -105,9 +119,15 @@ export async function POST(request: Request) {
           (event.type === 'checkout.session.completed' && session.payment_status !== 'unpaid')
         if (successful) {
           if (salesforceConfigured()) {
-            // The plan and subscription go in the event's metadata, next to the form details.
-            // Last step, so a failure here makes Stripe retry without redoing anything above twice.
-            await sendToSalesforce(await forSalesforce(payload, body, subscription))
+            // Event 1. The plan and subscription go in the event's metadata, next to the form
+            // details. Last step, so a failure makes Stripe retry without redoing anything twice.
+            await sendFirstBuy(
+              payload,
+              subscription,
+              session.customer_details?.email ?? (await customerEmail(payload, subscription)),
+              event.id,
+              await forSalesforce(payload, body, subscription),
+            )
           } else {
             payload.logger.warn(
               { eventId: event.id },
@@ -138,18 +158,16 @@ export async function POST(request: Request) {
           expand: salesforceExpand,
         })
         await syncSubscription(payload, subscription)
-        // Changes after checkout (a new subscription reaches Salesforce through its checkout).
-        if (event.type !== 'customer.subscription.created' && isStatusChange(event)) {
-          if (salesforceStatusConfigured()) {
-            // The details are the subscription's current state, so a late or repeated delivery
-            // can't roll Salesforce back. Last step, so a failure makes Stripe retry.
-            await sendStatusToSalesforce(await forSalesforce(payload, body, subscription))
-          } else {
-            payload.logger.info(
-              { eventId: event.id, type: event.type },
-              'SALESFORCE_STATUS_PATH is not set; subscription change not sent',
-            )
-          }
+        // Event 3: changes after checkout (a new subscription reaches Salesforce as event 1). Sent
+        // as the subscription is now, and only when it differs from what Salesforce last got, so
+        // a late or repeated delivery sends nothing. Last step, so a failure makes Stripe retry.
+        if (event.type !== 'customer.subscription.created' && salesforceConfigured()) {
+          await sendSubscriptionChange(
+            payload,
+            subscription,
+            await customerEmail(payload, subscription),
+            event,
+          )
         }
         break
       }
@@ -171,6 +189,16 @@ export async function POST(request: Request) {
           })
         }
         await syncSubscription(payload, subscription)
+        // Event 2: a renewal or trial-conversion payment (other invoices are skipped inside).
+        if (event.type === 'invoice.paid' && salesforceConfigured()) {
+          await sendPayment(
+            payload,
+            event.data.object,
+            subscription,
+            event.data.object.customer_email || (await customerEmail(payload, subscription)),
+            event.id,
+          )
+        }
         break
       }
       default:
