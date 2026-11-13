@@ -36,7 +36,7 @@ export const EmailSettings: GlobalConfig = {
       name: 'supportEmail',
       type: 'email',
       defaultValue: defaultSupportEmail,
-      admin: { description: 'Shown as "For any issues, write to …".' },
+      admin: { description: 'Shown as "For support, please contact us at …".' },
     },
     {
       name: 'footer',

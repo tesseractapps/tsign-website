@@ -34,7 +34,7 @@ export const Footer: GlobalConfig = {
               name: 'platform',
               type: 'select',
               required: true,
-              options: ['linkedin', 'x', 'youtube', 'facebook'],
+              options: ['linkedin', 'x', 'youtube', 'facebook', 'instagram'],
             },
             { name: 'url', type: 'text', required: true },
           ],

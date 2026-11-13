@@ -79,6 +79,7 @@ export interface Config {
     'salesforce-log': SalesforceLog;
     'contact-submissions': ContactSubmission;
     'email-templates': EmailTemplate;
+    'billing-email-log': BillingEmailLog;
     'email-verifications': EmailVerification;
     'email-checks': EmailCheck;
     users: User;
@@ -101,6 +102,7 @@ export interface Config {
     'salesforce-log': SalesforceLogSelect<false> | SalesforceLogSelect<true>;
     'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     'email-templates': EmailTemplatesSelect<false> | EmailTemplatesSelect<true>;
+    'billing-email-log': BillingEmailLogSelect<false> | BillingEmailLogSelect<true>;
     'email-verifications': EmailVerificationsSelect<false> | EmailVerificationsSelect<true>;
     'email-checks': EmailChecksSelect<false> | EmailChecksSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -1464,7 +1466,22 @@ export interface EmailTemplate {
    * For you only, e.g. “Contact alert, short”.
    */
   name: string;
-  purpose: 'contactAlert' | 'contactConfirmation' | 'verificationCode' | 'billingCode';
+  purpose:
+    | 'contactAlert'
+    | 'contactConfirmation'
+    | 'verificationCode'
+    | 'billingCode'
+    | 'trialStarted'
+    | 'purchaseConfirmed'
+    | 'trialConverted'
+    | 'renewalPaid'
+    | 'paymentReceived'
+    | 'cancellationScheduled'
+    | 'cancellationUndone'
+    | 'trialEnded'
+    | 'subscriptionEnded'
+    | 'subscriptionPaused'
+    | 'subscriptionResumed';
   /**
    * The site uses the active template. Turning this on turns off the other templates for the same email.
    */
@@ -1494,6 +1511,61 @@ export interface EmailTemplate {
     };
     [k: string]: unknown;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Payment and subscription emails sent to customers. A failed send is retried by Stripe for about 3 days.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "billing-email-log".
+ */
+export interface BillingEmailLog {
+  id: number;
+  purpose?:
+    | (
+        | 'trialStarted'
+        | 'purchaseConfirmed'
+        | 'trialConverted'
+        | 'renewalPaid'
+        | 'paymentReceived'
+        | 'cancellationScheduled'
+        | 'cancellationUndone'
+        | 'trialEnded'
+        | 'subscriptionEnded'
+        | 'subscriptionPaused'
+        | 'subscriptionResumed'
+        | 'state'
+      )
+    | null;
+  status: 'sending' | 'sent' | 'failed' | 'state';
+  attempts?: number | null;
+  key: string;
+  email?: string | null;
+  stripeSubscriptionId?: string | null;
+  stripeEventId?: string | null;
+  /**
+   * What the placeholders were filled with.
+   */
+  values?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  error?: string | null;
+  state?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1624,6 +1696,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'email-templates';
         value: number | EmailTemplate;
+      } | null)
+    | ({
+        relationTo: 'billing-email-log';
+        value: number | BillingEmailLog;
       } | null)
     | ({
         relationTo: 'email-verifications';
@@ -2175,6 +2251,24 @@ export interface EmailTemplatesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "billing-email-log_select".
+ */
+export interface BillingEmailLogSelect<T extends boolean = true> {
+  purpose?: T;
+  status?: T;
+  attempts?: T;
+  key?: T;
+  email?: T;
+  stripeSubscriptionId?: T;
+  stripeEventId?: T;
+  values?: T;
+  error?: T;
+  state?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "email-verifications_select".
  */
 export interface EmailVerificationsSelect<T extends boolean = true> {
@@ -2545,7 +2639,7 @@ export interface Footer {
     | null;
   socials?:
     | {
-        platform: 'linkedin' | 'x' | 'youtube' | 'facebook';
+        platform: 'linkedin' | 'x' | 'youtube' | 'facebook' | 'instagram';
         url: string;
         /**
          * Keep this profile but leave it off the site.
@@ -2641,7 +2735,7 @@ export interface EmailSetting {
    */
   noReplyNotice?: string | null;
   /**
-   * Shown as "For any issues, write to …".
+   * Shown as "For support, please contact us at …".
    */
   supportEmail?: string | null;
   /**

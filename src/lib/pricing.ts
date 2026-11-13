@@ -62,54 +62,25 @@ export function planPrice(
   }
 }
 
-/**
- * Unambiguous symbols for a worldwide audience: several currencies use "$", so the dollar
- * currencies always carry their prefix regardless of the visitor's locale.
- */
-const currencySymbols: Record<string, string> = {
-  AUD: 'A$',
-  USD: 'US$',
-  CAD: 'CA$',
-  EUR: '€',
-  GBP: '£',
-  INR: '₹',
-  SGD: 'S$',
-  NZD: 'NZ$',
-  HKD: 'HK$',
-  MXN: 'MX$',
-  TWD: 'NT$',
-  CNY: 'CN¥',
-  JPY: 'JP¥',
-}
-
-/** Narrow symbols shared by several currencies: those show their ISO code instead ("FJD 25"). */
-const sharedSymbols = ['$', 'kr', '¥', 'Rs', '₨']
-
-/** Locale-aware digits and grouping (₹1,199 vs €1.199) with our fixed currency symbol. */
+/** Locale-aware digits and grouping (₹1,199 vs €1.199) with the currency's plain symbol ($, €, ₹). */
 export function formatMoney(amount: number, currency: string, locale: string) {
-  const parts = new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,
     currencyDisplay: 'narrowSymbol',
     maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
-  }).formatToParts(amount)
-  const narrow = parts.find((part) => part.type === 'currency')?.value ?? ''
-  const symbol =
-    currencySymbols[currency] ?? (sharedSymbols.includes(narrow) ? `${currency}\u00a0` : undefined)
-  return parts
-    .map((part) => (part.type === 'currency' && symbol ? symbol : part.value))
-    .join('')
+  })
+    .format(amount)
     .trim()
 }
 
-/** The symbol prices use for a currency ("A$", "₹"), or the code where the symbol is ambiguous. */
+/** The plain symbol prices use for a currency ("$", "₹"), or the code when it has none. */
 function currencySymbol(currency: string) {
-  if (currencySymbols[currency]) return currencySymbols[currency]
-  const narrow =
+  return (
     new Intl.NumberFormat('en', { style: 'currency', currency, currencyDisplay: 'narrowSymbol' })
       .formatToParts(0)
       .find((part) => part.type === 'currency')?.value ?? currency
-  return sharedSymbols.includes(narrow) || narrow === currency ? currency : narrow
+  )
 }
 
 export const formatPlanPrice = ({
@@ -164,7 +135,7 @@ export function fromMinorUnits(amount: number, currency: string) {
   return amount / 100
 }
 
-/** "A$ AUD", or just "CHF" when the symbol is the code. */
+/** "$ AUD", or just "CHF" when the symbol is the code. */
 export function currencyLabel(code: string) {
   const symbol = currencySymbol(code)
   return symbol === code ? code : `${symbol} ${code}`

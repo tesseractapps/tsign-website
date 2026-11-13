@@ -201,6 +201,8 @@ export function paymentDetails(
     invoiceNumber: invoice.number ?? null,
     stripePriceId: subscription.items.data[0]?.price.id ?? null,
     subscriptionId: subscription.id,
+    // The subscription's status now (normally `active` after a successful payment).
+    status: subscription.status,
     invoiceAmountPaid: amountText(invoice.amount_paid, invoice.currency),
     currency: invoice.currency.toUpperCase(),
     currentPeriodStart: iso(line?.period.start),
@@ -259,3 +261,12 @@ export function subscriptionUpdateDetails(
     event_id: event.id,
   }
 }
+
+/**
+ * Whether the website's checkout created this subscription or checkout session (it stores the
+ * pre-checkout form's id). The T sign app also creates subscriptions in the same Stripe account
+ * (in-app upgrades, with `sfUserId`/`tsignOrgId` metadata); the app reports their first purchase
+ * to Salesforce itself, so the website only handles their renewals and changes.
+ */
+export const createdByWebsite = (object: { metadata?: Record<string, string> | null }) =>
+  Boolean(object.metadata?.checkoutRequestId)

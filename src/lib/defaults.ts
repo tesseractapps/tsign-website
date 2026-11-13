@@ -48,7 +48,12 @@ export const defaultFooter: GlobalData<Footer> = {
     },
   ],
   // Add real T sign accounts here once they exist.
-  socials: [],
+  socials: [
+    { platform: 'linkedin', url: 'https://www.linkedin.com/company/tsignapp/' },
+    { platform: 'youtube', url: 'https://www.youtube.com/@Tsignapp' },
+    { platform: 'facebook', url: 'https://www.facebook.com/profile.php?id=61596410334271' },
+    { platform: 'instagram', url: 'https://www.instagram.com/tsignapp/' },
+  ],
 }
 
 export const defaultHomePage: GlobalData<HomePage> = {

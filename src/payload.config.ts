@@ -14,6 +14,7 @@ import { Industries } from './collections/Industries'
 import { ContactSubmissions } from './collections/ContactSubmissions'
 import { Customers } from './collections/Customers'
 import { SalesforceLog } from './collections/SalesforceLog'
+import { BillingEmailLog } from './collections/BillingEmailLog'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Plans } from './collections/Plans'
@@ -73,7 +74,7 @@ export default buildConfig({
       },
     },
   },
-  collections: [ProductPages, Industries, Pages, Media, Plans, Countries, Currencies, Customers, CheckoutRequests, SalesforceLog, ContactSubmissions, EmailTemplates, EmailVerifications, EmailChecks, Users],
+  collections: [ProductPages, Industries, Pages, Media, Plans, Countries, Currencies, Customers, CheckoutRequests, SalesforceLog, ContactSubmissions, EmailTemplates, BillingEmailLog, EmailVerifications, EmailChecks, Users],
   globals: [HomePage, Header, Footer, Seo, EmailSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

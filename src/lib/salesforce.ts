@@ -2,6 +2,8 @@ import 'server-only'
 
 import { createSign } from 'node:crypto'
 
+import { clip, logBodies, logLine } from './webhook-log'
+
 /**
  * Salesforce integration: after a successful checkout, the Stripe webhook forwards the event to an
  * Apex REST endpoint (the first buy). Renewal payments (POST) and subscription changes (PATCH) go
@@ -123,17 +125,61 @@ async function getToken(force = false): Promise<Token> {
  * expired. If Salesforce rejects the token (revoked, or the session ended early), it gets a fresh
  * one and tries once more.
  */
-async function callSalesforce(path: string, init: RequestInit, timeoutMs: number) {
+async function callSalesforce(
+  path: string,
+  init: RequestInit,
+  timeoutMs: number,
+  /** What the call is for, in the logs: e.g. the Stripe event id. */
+  context: Record<string, unknown> = {},
+) {
+  const method = init.method ?? 'GET'
+  // Logged without the query (it holds the email) only when bodies are off.
+  const shown = logBodies() ? path : path.split('?')[0]
+  logLine('info', `[WEBSITE → SALESFORCE] ${method} ${shown}`, {
+    ...context,
+    ...(logBodies() && typeof init.body === 'string' && { body: clip(init.body) }),
+  })
+  const started = Date.now()
   for (const force of [false, true]) {
     const token = await getToken(force)
     // A path on the org, or a full URL Salesforce gave us.
     const url = /^https:\/\//.test(path) ? path : `${token.instanceUrl}${path}`
-    const res = await fetch(url, {
-      ...init,
-      headers: { ...init.headers, Authorization: `Bearer ${token.accessToken}` },
-      signal: AbortSignal.timeout(timeoutMs),
-    })
-    if (res.status === 401 && !force) continue
+    let res: Response
+    try {
+      res = await fetch(url, {
+        ...init,
+        headers: { ...init.headers, Authorization: `Bearer ${token.accessToken}` },
+        signal: AbortSignal.timeout(timeoutMs),
+      })
+    } catch (error) {
+      logLine('warn', `[SALESFORCE → WEBSITE] no answer to ${method} ${shown}`, {
+        ...context,
+        error: error instanceof Error ? error.message : String(error),
+        ms: Date.now() - started,
+      })
+      throw error
+    }
+    if (res.status === 401 && !force) {
+      logLine(
+        'info',
+        `[SALESFORCE → WEBSITE] 401 to ${method} ${shown}: new token, trying again`,
+        context,
+      )
+      continue
+    }
+    const text = await res
+      .clone()
+      .text()
+      .catch(() => '')
+    logLine(
+      res.ok ? 'info' : 'warn',
+      `[SALESFORCE → WEBSITE] ${res.status} to ${method} ${shown}`,
+      {
+        ...context,
+        ms: Date.now() - started,
+        ...(logBodies() || !res.ok ? { body: clip(text, 2000) } : {}),
+      },
+    )
     return res
   }
   throw new Error('unreachable')
@@ -158,11 +204,13 @@ async function sendJson(
   path: string,
   method: 'POST' | 'PATCH',
   json: string,
+  context: Record<string, unknown> = {},
 ): Promise<SalesforceReply> {
   const res = await callSalesforce(
     path,
     { method, headers: { 'Content-Type': 'application/json' }, body: json },
     20_000,
+    context,
   )
   const reply = { status: res.status, body: (await res.text().catch(() => '')).slice(0, 2000) }
   if (!res.ok) {
@@ -181,18 +229,18 @@ function settingsOrThrow() {
 }
 
 /** Event 1: a successful checkout (the Stripe event, with plan and subscription details). */
-export async function sendToSalesforce(stripeEventJson: string) {
-  return sendJson(settingsOrThrow().apexPath, 'POST', stripeEventJson)
+export async function sendToSalesforce(stripeEventJson: string, context?: Record<string, unknown>) {
+  return sendJson(settingsOrThrow().apexPath, 'POST', stripeEventJson, context)
 }
 
 /** Event 2: a renewal or trial-conversion payment (`SALESFORCE_STATUS_PATH`, POST). */
-export async function sendSubscriptionPayment(details: object) {
-  return sendJson(settingsOrThrow().statusPath, 'POST', JSON.stringify(details))
+export async function sendSubscriptionPayment(details: object, context?: Record<string, unknown>) {
+  return sendJson(settingsOrThrow().statusPath, 'POST', JSON.stringify(details), context)
 }
 
 /** Event 3: a subscription change: cancelled, resumed, paused, plan or seats (PATCH). */
-export async function sendSubscriptionUpdate(details: object) {
-  return sendJson(settingsOrThrow().statusPath, 'PATCH', JSON.stringify(details))
+export async function sendSubscriptionUpdate(details: object, context?: Record<string, unknown>) {
+  return sendJson(settingsOrThrow().statusPath, 'PATCH', JSON.stringify(details), context)
 }
 
 /**
@@ -207,6 +255,7 @@ export async function checkEmailExists(email: string): Promise<boolean> {
     `${settings.duplicatePath}?${new URLSearchParams({ email })}`,
     { method: 'GET' },
     8_000,
+    { purpose: 'does this email already have a T sign account (sign-up)' },
   )
   const data = (await res.json().catch(() => ({}))) as { status?: string; message?: string }
   if (res.ok && data.status === 'duplicate') return true
@@ -237,6 +286,7 @@ export async function checkActiveUser(
     `${settings.activeUserPath}?${new URLSearchParams({ email })}`,
     { method: 'GET' },
     8_000,
+    { purpose: 'is the T sign account active (/billing)' },
   )
   const data = (await res.json().catch(() => ({}))) as {
     status?: unknown

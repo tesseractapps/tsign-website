@@ -13,6 +13,7 @@ import {
   defaultNoReplyNotice,
   defaultSupportEmail,
   emailTemplates,
+  type BillingEmailKey,
   type EmailTemplateKey,
 } from './email-defaults'
 import { site } from './site'
@@ -50,7 +51,8 @@ const tagStyles: Record<string, string> = {
   h1: 'margin:0 0 16px;font-size:24px;line-height:1.3;font-weight:600;color:#0b2d5b',
   h2: 'margin:0 0 16px;font-size:20px;line-height:1.3;font-weight:600;color:#0b2d5b',
   h3: 'margin:0 0 12px;font-size:17px;line-height:1.3;font-weight:600;color:#0b2d5b',
-  ul: 'margin:0 0 14px;padding-left:22px',
+  // Lists in these emails are details blocks ("Amount Paid: …"): a shaded box, no bullets.
+  ul: 'margin:0 0 18px;padding:14px 18px;list-style:none;background:#f4f7fb;border-radius:10px',
   ol: 'margin:0 0 14px;padding-left:22px',
   li: 'margin:0 0 6px',
   a: 'color:#1b6fe0;text-decoration:underline',
@@ -75,8 +77,60 @@ function htmlValue(key: string, value: string) {
   if (key === 'email') {
     return `<a href="mailto:${escapeHtml(value)}" style="${tagStyles.a}">${escapeHtml(value)}</a>`
   }
+  if (key in linkLabels) {
+    return `<a href="${escapeHtml(value)}" style="${tagStyles.a}">${linkLabels[key]}</a>`
+  }
   return escapeHtml(value)
 }
+
+/** A link's address placeholder (`[View invoice]({invoiceUrl})`) filled in its href. */
+const linkTargets = (html: string, values: Record<string, string>) =>
+  html.replace(/href="\{(\w+)\}"/g, (match, key: string) =>
+    values[key] ? `href="${escapeHtml(values[key])}"` : match,
+  )
+
+/** A paragraph that is only a link is the email's button. */
+const asButtons = (html: string) =>
+  html.replace(
+    /<p style="[^"]*">\s*<a [^>]*?href="([^"]*)"[^>]*>([^<]+)<\/a>\s*<\/p>/g,
+    (_, href: string, label: string) =>
+      `<p style="margin:24px 0"><a href="${href}" style="display:inline-block;background:#1b6fe0;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 24px;border-radius:999px">${label}</a></p>`,
+  )
+
+/** Links in the plain-text version: "View invoice: https://…", since plain text can't link. */
+function withLinkAddresses(state: SerializedEditorState): SerializedEditorState {
+  const visit = (node: Record<string, unknown>): Record<string, unknown> => {
+    const fields = node.fields as { url?: string } | undefined
+    if (node.type === 'link' && fields?.url) {
+      const label = ((node.children as { text?: string }[]) ?? []).map((c) => c.text ?? '').join('')
+      return {
+        type: 'text',
+        text: `${label}: ${fields.url}`,
+        format: 0,
+        style: '',
+        mode: 'normal',
+        detail: 0,
+        version: 1,
+      }
+    }
+    const children = node.children as Record<string, unknown>[] | undefined
+    return children ? { ...node, children: children.map(visit) } : node
+  }
+  return {
+    ...state,
+    root: visit(state.root as unknown as Record<string, unknown>),
+  } as SerializedEditorState
+}
+
+/** Placeholders holding a link, shown as these words in the HTML version (the URL in plain text). */
+const linkLabels: Record<string, string> = {
+  invoiceUrl: 'View or download your invoice',
+  billingUrl: 'Manage your subscription',
+  pricingUrl: 'See plans and pricing',
+}
+
+/** Placeholders that are often empty: they then disappear rather than showing a dash. */
+const OPTIONAL = new Set(['amountNote', 'resumeNote', 'statusNote', 'invoiceUrl'])
 
 const fill = (
   template: string,
@@ -84,7 +138,13 @@ const fill = (
   format: (key: string, value: string) => string,
 ) =>
   template.replace(/\{(\w+)\}/g, (match, key: string) =>
-    key in values ? format(key, values[key] || '–') : match,
+    key in values
+      ? values[key]
+        ? format(key, values[key])
+        : OPTIONAL.has(key)
+          ? ''
+          : format(key, '–')
+      : match,
   )
 
 type FooterSettings = Pick<EmailSetting, 'footer' | 'noReplyNotice' | 'supportEmail'>
@@ -96,19 +156,20 @@ type FooterSettings = Pick<EmailSetting, 'footer' | 'noReplyNotice' | 'supportEm
 function footerParts(settings: FooterSettings | null | undefined, replyable: boolean) {
   const notice = replyable ? '' : settings?.noReplyNotice?.trim() || defaultNoReplyNotice
   const support = settings?.supportEmail?.trim() || defaultSupportEmail
-  const small = settings?.footer?.trim() || defaultEmailFooter
+  // Only a footer that was never set falls back to the default; one cleared in the CMS stays empty.
+  const small = settings?.footer == null ? defaultEmailFooter : settings.footer.trim()
   const website = site.url.replace(/^https?:\/\//, '')
-  const text = [notice, `For any issues, write to ${support}.`, '', small, site.url]
+  const text = [notice, `For support, please contact us at ${support}.`, '', small, site.url]
     .filter((line, i) => line || i === 2)
     .join('\n')
   const html = [
     notice && escapeHtml(notice).replace(/\n/g, '<br>'),
-    `For any issues, write to <a href="mailto:${escapeHtml(support)}" style="color:#1b6fe0">${escapeHtml(support)}</a>.`,
+    `For support, please contact us at <a href="mailto:${escapeHtml(support)}" style="color:#1b6fe0">${escapeHtml(support)}</a>.`,
   ]
     .filter(Boolean)
     .join('<br>')
     .concat(
-      `<br><br>${escapeHtml(small).replace(/\n/g, '<br>')}<br><a href="${escapeHtml(site.url)}" style="color:#1b6fe0">${escapeHtml(website)}</a>`,
+      `<br><br>${small ? `${escapeHtml(small).replace(/\n/g, '<br>')}<br>` : ''}<a href="${escapeHtml(site.url)}" style="color:#1b6fe0">${escapeHtml(website)}</a>`,
     )
   return { text, html }
 }
@@ -149,6 +210,8 @@ export function renderEmail({
   values: Record<string, string>
   settings?: FooterSettings | null
 }): RenderedEmail {
+  // Every email can link to the website (the signature's "www.tsignapp.com").
+  values = { siteUrl: site.url, ...values }
   const subject = template?.subject?.trim() || emailTemplates[key].subject
   const hasBody = Boolean(
     (template?.body as SerializedEditorState | undefined)?.root?.children?.some(
@@ -162,11 +225,28 @@ export function renderEmail({
   const footer = footerParts(settings, key === 'contactAlert')
 
   const html = fill(
-    inlineStyles(convertLexicalToHTML({ data: body, disableContainer: true })),
+    asButtons(
+      linkTargets(
+        inlineStyles(convertLexicalToHTML({ data: body, disableContainer: true })),
+        values,
+      ),
+    ),
     values,
     htmlValue,
   )
-  const text = fill(convertLexicalToPlaintext({ data: body }), values, (_, value) => value)
+    // A paragraph whose only placeholder was empty.
+    .replace(/<p style="[^"]*">\s*<\/p>/g, '')
+    .replace(/<li style="[^"]*">[^<]*<strong[^>]*>[^<]*<\/strong>\s*<\/li>/g, (li) =>
+      // A details line whose value was empty ("Invoice Number: ").
+      /<\/strong>\s*<\/li>$/.test(li) ? '' : li,
+    )
+  const text = fill(
+    convertLexicalToPlaintext({ data: withLinkAddresses(body) }),
+    values,
+    (_, value) => value,
+  )
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
 
   return {
     subject: fill(subject, values, (_, value) => value)
@@ -243,4 +323,21 @@ export async function renderCodeEmail(
     values: { email, code, minutes: String(minutes) },
     settings,
   })
+}
+
+/**
+ * A billing email to the customer (`lib/billing-emails.ts`), from its active template or the default
+ * wording. Throws when it can't be sent, so the caller can record it and let Stripe retry.
+ */
+export async function sendBillingEmail(
+  payload: Payload,
+  key: BillingEmailKey,
+  to: string,
+  values: Record<string, string>,
+) {
+  const [settings, template] = await Promise.all([
+    getEmailSettings(payload),
+    getActiveTemplate(payload, key),
+  ])
+  await payload.sendEmail({ to, ...renderEmail({ template, key, values, settings }) })
 }

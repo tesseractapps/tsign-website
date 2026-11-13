@@ -12,6 +12,9 @@ import { currencyName } from '@/lib/currencies'
 import { currencyFromParams, getPlans, getSeo, getSignupCountries } from '@/lib/payload'
 import { faqJsonLd, pageMetadata, productJsonLd } from '@/lib/seo'
 
+/** The "Try the workflow first." section (what the trial includes). Hidden for now. */
+const SHOW_TRIAL_ALLOWANCES = false
+
 export const revalidate = 60
 
 export async function generateMetadata({
@@ -130,34 +133,37 @@ export default async function PricingPage({ params }: { params: Promise<{ curren
         </div>
       </section>
 
-      <section className="section">
-        <div className="container-x">
-          <Reveal className="max-w-3xl">
-            <h2 className="text-3xl font-semibold md:text-[2.5rem] md:leading-[1.15]">
-              Try the workflow first.
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed">
-              The 7-day trial lets you try the core T sign workflow before the paid subscription
-              starts.
+      {/* "Try the workflow first." (trial allowances), hidden for now; set to true to show it again. */}
+      {SHOW_TRIAL_ALLOWANCES && (
+        <section className="section">
+          <div className="container-x">
+            <Reveal className="max-w-3xl">
+              <h2 className="text-3xl font-semibold md:text-[2.5rem] md:leading-[1.15]">
+                Try the workflow first.
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed">
+                The 7-day trial lets you try the core T sign workflow before the paid subscription
+                starts.
+              </p>
+            </Reveal>
+            <ul className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {trialAllowances.map((item, i) => (
+                <Reveal as="li" key={item} delay={(i % 3) * 60} className="flex gap-3">
+                  <Check className="mt-1 size-4 shrink-0 text-success" aria-hidden />
+                  <span className="font-medium text-navy">{item}</span>
+                </Reveal>
+              ))}
+            </ul>
+            <p className="measure mt-10 leading-relaxed">
+              A valid payment method is required to start the trial. If the subscription is not
+              cancelled before the trial ends, the selected paid subscription begins and the saved
+              payment method is charged.
             </p>
-          </Reveal>
-          <ul className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-            {trialAllowances.map((item, i) => (
-              <Reveal as="li" key={item} delay={(i % 3) * 60} className="flex gap-3">
-                <Check className="mt-1 size-4 shrink-0 text-success" aria-hidden />
-                <span className="font-medium text-navy">{item}</span>
-              </Reveal>
-            ))}
-          </ul>
-          <p className="measure mt-10 leading-relaxed">
-            A valid payment method is required to start the trial. If the subscription is not
-            cancelled before the trial ends, the selected paid subscription begins and the saved
-            payment method is charged.
-          </p>
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
-      <section className="pb-20 md:pb-28">
+      <section className={SHOW_TRIAL_ALLOWANCES ? 'pb-20 md:pb-28' : 'py-20 md:py-28'}>
         {launchCountries.length > 0 && (
           <div className="container-x">
             <Reveal className="grid gap-4 border-y border-line py-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-16 md:py-12">

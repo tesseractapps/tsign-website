@@ -8,12 +8,14 @@ import { gaMeasurementId } from '@/lib/analytics'
 import { linkTarget } from '@/lib/links'
 
 import { Logo } from './ui/Logo'
+import { SocialIcon } from './ui/SocialIcon'
 
 const socialLabels: Record<string, string> = {
   linkedin: 'LinkedIn',
   x: 'X',
   youtube: 'YouTube',
   facebook: 'Facebook',
+  instagram: 'Instagram',
 }
 
 export async function Footer() {
@@ -62,16 +64,17 @@ export async function Footer() {
             {/* With analytics on, anyone can change their cookie choice. */}
             {gaMeasurementId() && <CookieSettingsButton className="cursor-pointer hover:text-white" />}
           </div>
-          <ul className="flex gap-5">
+          <ul className="flex gap-2">
             {visible(footer.socials).map((social) => (
               <li key={social.id ?? social.url}>
                 <a
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white"
+                  aria-label={`T sign on ${socialLabels[social.platform] ?? social.platform}`}
+                  className="flex size-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 hover:text-white"
                 >
-                  {socialLabels[social.platform] ?? social.platform}
+                  <SocialIcon platform={social.platform} className="size-4" />
                 </a>
               </li>
             ))}

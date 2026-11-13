@@ -15,6 +15,7 @@ import {
   type SalesforceReply,
 } from './salesforce'
 import {
+  createdByWebsite,
   isStatusChange,
   isTrialConversionOnly,
   paymentDetails,
@@ -23,6 +24,7 @@ import {
   trackedState,
   type TrackedState,
 } from './salesforce-metadata'
+import { logDetails } from './webhook-log'
 
 /**
  * The three Stripe → Salesforce events, each sent once and in a sensible order. Salesforce doesn't
@@ -108,12 +110,29 @@ async function claim(payload: Payload, entry: Entry): Promise<LogRow | null> {
   }
 }
 
-/** Claims, sends and records the outcome. Rethrows a failure so Stripe retries the event. */
-async function deliver(payload: Payload, entry: Entry, send: () => Promise<SalesforceReply>) {
+/**
+ * Claims, sends and records the outcome. Rethrows a failure so Stripe retries the event. The
+ * request and Salesforce's reply are logged by the call itself (`[WEBSITE → SALESFORCE]`,
+ * `[SALESFORCE → WEBSITE]`); here only the decisions are (`[WEBSITE]`).
+ */
+async function deliver(
+  payload: Payload,
+  entry: Entry,
+  send: (context: Record<string, unknown>) => Promise<SalesforceReply>,
+) {
+  const context = {
+    stripeEventId: entry.stripeEventId,
+    salesforceEvent: entry.event,
+    key: entry.key,
+  }
+  const line = (what: string) => `[WEBSITE] salesforce ${entry.event} (${entry.key}): ${what}`
   const row = await claim(payload, entry)
-  if (!row) return 'already sent' as const
+  if (!row) {
+    logDetails('info', context, line('already sent, skipped'))
+    return 'already sent' as const
+  }
   try {
-    const reply = await send()
+    const reply = await send(context)
     await payload.update({
       collection: 'salesforce-log',
       id: row.id,
@@ -121,6 +140,11 @@ async function deliver(payload: Payload, entry: Entry, send: () => Promise<Sales
     })
     return 'sent' as const
   } catch (error) {
+    logDetails(
+      'warn',
+      { ...context, error: error instanceof Error ? error.message : String(error) },
+      line('failed, Stripe will retry'),
+    )
     await payload.update({
       collection: 'salesforce-log',
       id: row.id,
@@ -156,8 +180,10 @@ async function lastKnownState(payload: Payload, subscriptionId: string) {
  * events wait (the webhook answers 500 and Stripe retries) so Salesforce has the organisation first.
  * Subscriptions with no first buy logged (from before the log) go ahead.
  */
-async function firstBuyPending(payload: Payload, subscriptionId: string) {
-  const row = await findByKey(payload, `signup:${subscriptionId}`)
+async function firstBuyPending(payload: Payload, subscription: Stripe.Subscription) {
+  // App subscriptions have no website first buy to wait for (the app reports their purchase).
+  if (!createdByWebsite(subscription)) return false
+  const row = await findByKey(payload, `signup:${subscription.id}`)
   return Boolean(row && row.status !== 'sent')
 }
 
@@ -190,7 +216,7 @@ export function sendFirstBuy(
       request: { type: event.type, metadata: event.data.object.metadata },
       state: trackedState(subscription),
     },
-    () => sendToSalesforce(eventJson),
+    (context) => sendToSalesforce(eventJson, context),
   )
 }
 
@@ -205,7 +231,7 @@ export async function sendPayment(
   // Renewals and the first charge after a trial. The first invoice is event 1, and a mid-period
   // top-up (subscription_update) doesn't change the period: its seats go as event 3.
   if (invoice.billing_reason !== 'subscription_cycle') return 'not a renewal' as const
-  if (await firstBuyPending(payload, subscription.id)) throw new WaitingForFirstBuy(subscription.id)
+  if (await firstBuyPending(payload, subscription)) throw new WaitingForFirstBuy(subscription.id)
   const details = paymentDetails(invoice, subscription, email)
   return deliver(
     payload,
@@ -219,7 +245,7 @@ export async function sendPayment(
       path: salesforcePaths().status,
       request: details,
     },
-    () => sendSubscriptionPayment(details),
+    (context) => sendSubscriptionPayment(details, context),
   )
 }
 
@@ -235,7 +261,7 @@ export async function sendSubscriptionChange(
 ) {
   const current = trackedState(subscription)
   const last = await lastKnownState(payload, subscription.id)
-  if (!last && (await firstBuyPending(payload, subscription.id))) {
+  if (!last && (await firstBuyPending(payload, subscription))) {
     throw new WaitingForFirstBuy(subscription.id)
   }
   const changed = last ? !sameState(last, current) : isStatusChange(event)
@@ -278,6 +304,6 @@ export async function sendSubscriptionChange(
       request: details,
       state: current,
     },
-    () => sendSubscriptionUpdate(details),
+    (context) => sendSubscriptionUpdate(details, context),
   )
 }

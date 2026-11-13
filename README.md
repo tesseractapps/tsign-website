@@ -163,7 +163,7 @@ After a **successful checkout** (completed and paid, a trial with nothing to pay
 It runs after the website has recorded the checkout; if Salesforce fails, the webhook returns an error and Stripe redelivers the event (the website's own steps are safe to repeat).
 
 **After checkout**, two more events go to `SALESFORCE_STATUS_PATH` (default `/services/apexrest/user/updateCancelSubscription/`, Apex `TSignUpdateCancelSubscriptionAPI`), each as a small JSON object (`src/lib/salesforce-metadata.ts`), not the Stripe event:
-- **Payment (POST),** on `invoice.paid` for renewals and the first charge after a trial (`billing_reason = subscription_cycle`; the first invoice is the checkout, and mid-period top-ups are skipped): `email`, `invoiceUrl`, `invoiceId`, `invoiceNumber`, `stripePriceId`, `subscriptionId`, `invoiceAmountPaid` (decimal text, e.g. `"24.00"`), `currency`, `currentPeriodStart`, `currentPeriodEnd` (ISO; the invoice line's period).
+- **Payment (POST),** on `invoice.paid` for renewals and the first charge after a trial (`billing_reason = subscription_cycle`; the first invoice is the checkout, and mid-period top-ups are skipped): `email`, `invoiceUrl`, `invoiceId`, `invoiceNumber`, `stripePriceId`, `subscriptionId`, `status` (the subscription's status now), `invoiceAmountPaid` (decimal text, e.g. `"24.00"`), `currency`, `currentPeriodStart`, `currentPeriodEnd` (ISO; the invoice line's period).
 - **Subscription change (PATCH),** on `customer.subscription.updated/deleted/paused/resumed` from anywhere (the portal, the Stripe dashboard, the API): `email`, `user_email`, `subscriptionId`, `customer`, `status`, `previous_status`, `cancel_at_period_end` (true whenever a cancellation is scheduled), `canceled_at`, `cancel_at`, `ended_at`, `start_date`, `current_period_start`, `current_period_end`, `trial_start`, `trial_end`, `renewed_at` (when it's active again after `past_due`, `unpaid`, `incomplete` or `paused`), `pause_collection`, `cancellation_reason`, `cancellation_feedback`, `cancellation_comment`, `stripePriceId`, `quantity`, `interval`, `currency`, `event_type`, `event_id`. Dates are Unix seconds. Sent only when the status, cancellation, trial end, pause, plan or team size differs from what Salesforce last got (renewal periods are the payment's job); a trial that just became paid isn't sent, since the payment covers it.
 
 Salesforce doesn't check for duplicates, so the site does: every message claims a unique key in **Billing → Salesforce log** before it's sent (`src/lib/salesforce-events.ts`), with what was sent, Salesforce's reply and any error. A failed send is retried by Stripe (about 3 days); payments and changes wait until the subscription's first buy has reached Salesforce.
@@ -183,6 +183,8 @@ Without these variables, checkouts work as before and the webhook logs that Sale
 
 The GitHub repository [RameshAnnabhimoju/tsign-website](https://github.com/RameshAnnabhimoju/tsign-website) deploys to Vercel on every push to `main`, against the `development` database.
 
+**Billing emails** to customers come from the Stripe webhook: trial started, purchase confirmed, trial ended (first charge), renewal and other payments (each with the invoice link, and an explanation when an invoice is for zero), plus cancellation scheduled or undone, subscription ended, and paused or resumed. Their wording is in Inbox → Email templates, and Inbox → Billing emails logs each one (sent once). Turn off Stripe's own receipts (Stripe → Settings → Customer emails → *Successful payments*) so customers don't get two; keep Stripe's failed-payment emails on, since the site doesn't send those.
+
 **Environment variables:**
 - **Database:** `DATABASE_URL` and `DATABASE_URL_UNPOOLED` (the `development` branch).
 - **App:** `PAYLOAD_SECRET`, `SITE_URL` (the Vercel address) and `APP_URL`.
@@ -191,6 +193,8 @@ The GitHub repository [RameshAnnabhimoju/tsign-website](https://github.com/Rames
 - **Analytics:** `NEXT_PUBLIC_GA_ID` (optional, `G-…`) loads Google Analytics 4 on the public site, not the CMS (`src/components/Analytics.tsx`). Visitors from the EU, EEA and UK, or whose country can't be told, see a cookie banner at the bottom of the page and GA loads only after they accept; everyone else gets GA straight away. "Cookie settings" in the footer lets anyone change their choice (the `tsign_consent` cookie, 12 months). It's read at build time, so redeploy after changing it. Leave it unset to load nothing.
 
 Don't set `PAYLOAD_DB_DIRECT`.
+
+**Webhook logs** in Vercel → Logs are split by direction: `[STRIPE → WEBSITE]` (what Stripe sent, with the body), `[WEBSITE]` (what the site did with it), `[WEBSITE → SALESFORCE]` (each request to Salesforce, with the JSON sent), `[SALESFORCE → WEBSITE]` (each reply), `[WEBSITE → EMAIL]` (customer emails). Search by the event id (`evt_…`) to follow one delivery. Set `STRIPE_WEBHOOK_LOG_BODY=false` to leave customer details out.
 
 **Stripe webhook:** in Stripe, add an endpoint at `https://<vercel-address>/api/stripe/webhook` for these events:
 - `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`
