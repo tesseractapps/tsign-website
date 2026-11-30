@@ -27,6 +27,7 @@ export const SNAPSHOT_COLLECTIONS = [
   { slug: 'pages', key: 'slug' },
   { slug: 'product-pages', key: 'slug' },
   { slug: 'industries', key: 'slug' },
+  { slug: 'posts', key: 'slug' },
 ] as const
 
 export const SNAPSHOT_GLOBALS = ['home-page', 'header', 'footer', 'seo', 'email-settings'] as const

@@ -17,6 +17,7 @@ import { SalesforceLog } from './collections/SalesforceLog'
 import { BillingEmailLog } from './collections/BillingEmailLog'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
+import { Posts } from './collections/Posts'
 import { Plans } from './collections/Plans'
 import { ProductPages } from './collections/ProductPages'
 import { Countries } from './collections/Countries'
@@ -74,7 +75,7 @@ export default buildConfig({
       },
     },
   },
-  collections: [ProductPages, Industries, Pages, Media, Plans, Countries, Currencies, Customers, CheckoutRequests, SalesforceLog, ContactSubmissions, EmailTemplates, BillingEmailLog, EmailVerifications, EmailChecks, Users],
+  collections: [ProductPages, Industries, Pages, Posts, Media, Plans, Countries, Currencies, Customers, CheckoutRequests, SalesforceLog, ContactSubmissions, EmailTemplates, BillingEmailLog, EmailVerifications, EmailChecks, Users],
   globals: [HomePage, Header, Footer, Seo, EmailSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -103,7 +104,7 @@ export default buildConfig({
     // Adds a `meta` group (title, description, image, noindex) to CMS-driven pages. Site-wide
     // defaults and meta for code-built pages live in the SEO global.
     seoPlugin({
-      collections: ['pages', 'product-pages', 'industries'],
+      collections: ['pages', 'product-pages', 'industries', 'posts'],
       globals: ['home-page'],
       uploadsCollection: 'media',
       interfaceName: 'Meta',

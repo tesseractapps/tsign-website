@@ -1,3 +1,4 @@
+import { EXPERIMENTAL_TableFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import type { CollectionConfig } from 'payload'
 
 import { admins, adminsField, authenticated, shownOrAuthenticated } from '../access'
@@ -69,9 +70,24 @@ export const Pages: CollectionConfig = {
     {
       name: 'content',
       type: 'richText',
+      // Legal pages also get tables (email templates, the other rich text, can't show them).
+      editor: lexicalEditor({
+        features: ({ defaultFeatures }) => [...defaultFeatures, EXPERIMENTAL_TableFeature()],
+      }),
       admin: {
         description:
-          'Each Heading 2 starts a numbered section and appears in "On this page" (don\'t type the number). A paragraph that starts with bold text ending in a colon ("Free trial:") is shown as a highlighted term. A quote is shown as a box, for contact details.',
+          'Each Heading 2 starts a numbered section and appears in "On this page" (don\'t type the number). A paragraph that starts with bold text ending in a colon ("Free trial:") is shown as a highlighted term. A quote is shown as a box, for contact details. Add a table with "/table" or the + menu, and make its first row the header row (cell menu → Toggle row header). Cell colours aren\'t shown on the site.',
+      },
+    },
+    {
+      name: 'asWritten',
+      type: 'checkbox',
+      label: 'Show as written',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description:
+          'For documents published word for word: headings show exactly as typed (no added numbers) and the effective date line under the title is left out.',
       },
     },
     slugField('title', { update: adminsField }),

@@ -70,6 +70,7 @@ export interface Config {
     'product-pages': ProductPage;
     industries: Industry;
     pages: Page;
+    posts: Post;
     media: Media;
     plans: Plan;
     countries: Country;
@@ -93,6 +94,7 @@ export interface Config {
     'product-pages': ProductPagesSelect<false> | ProductPagesSelect<true>;
     industries: IndustriesSelect<false> | IndustriesSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     plans: PlansSelect<false> | PlansSelect<true>;
     countries: CountriesSelect<false> | CountriesSelect<true>;
@@ -786,7 +788,7 @@ export interface Page {
    */
   intro?: string | null;
   /**
-   * Each Heading 2 starts a numbered section and appears in "On this page" (don't type the number). A paragraph that starts with bold text ending in a colon ("Free trial:") is shown as a highlighted term. A quote is shown as a box, for contact details.
+   * Each Heading 2 starts a numbered section and appears in "On this page" (don't type the number). A paragraph that starts with bold text ending in a colon ("Free trial:") is shown as a highlighted term. A quote is shown as a box, for contact details. Add a table with "/table" or the + menu, and make its first row the header row (cell menu → Toggle row header). Cell colours aren't shown on the site.
    */
   content?: {
     root: {
@@ -804,9 +806,62 @@ export interface Page {
     [k: string]: unknown;
   } | null;
   /**
+   * For documents published word for word: headings show exactly as typed (no added numbers) and the effective date line under the title is left out.
+   */
+  asWritten?: boolean | null;
+  /**
    * Auto-generated from title if left blank.
    */
   slug?: string | null;
+  /**
+   * Takes the page off the site: it shows “page not found”, and links to it are left out of menus, link sections and the sitemap.
+   */
+  hidden?: boolean | null;
+  meta?: Meta;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  /**
+   * One or two sentences for the blog cards, and the search description fallback.
+   */
+  summary: string;
+  /**
+   * Shown above the article, on its blog card and when the post is shared. 1200 × 630 works best.
+   */
+  coverImage?: (number | null) | Media;
+  /**
+   * Each Heading 2 starts a section and appears in "On this page". Use Heading 3 inside a section. Add a table with "/table" and make its first row the header row (cell menu → Toggle row header).
+   */
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Auto-generated from title if left blank.
+   */
+  slug?: string | null;
+  /**
+   * Shown on the post. Set automatically the first time the post is shown.
+   */
+  publishedAt?: string | null;
   /**
    * Takes the page off the site: it shows “page not found”, and links to it are left out of menus, link sections and the sitemap.
    */
@@ -1662,6 +1717,10 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -2040,7 +2099,24 @@ export interface PagesSelect<T extends boolean = true> {
       };
   intro?: T;
   content?: T;
+  asWritten?: T;
   slug?: T;
+  hidden?: T;
+  meta?: T | MetaSelect<T>;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  coverImage?: T;
+  content?: T;
+  slug?: T;
+  publishedAt?: T;
   hidden?: T;
   meta?: T | MetaSelect<T>;
   updatedAt?: T;
@@ -2719,6 +2795,14 @@ export interface Seo {
      */
     image?: (number | null) | Media;
   };
+  blog?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2955,6 +3039,13 @@ export interface SeoSelect<T extends boolean = true> {
         image?: T;
       };
   startTrial?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  blog?:
     | T
     | {
         title?: T;

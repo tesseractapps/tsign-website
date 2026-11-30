@@ -158,6 +158,30 @@ export function faqJsonLd(items: { question: string; answer: string }[] | null |
   }
 }
 
+/** BlogPosting structured data for an article at `path`, published by the organisation. */
+export function blogPostingJsonLd(post: {
+  path: string
+  title: string
+  description: string
+  image?: string | null
+  publishedAt?: string | null
+  updatedAt: string
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    url: absoluteUrl(post.path),
+    mainEntityOfPage: absoluteUrl(post.path),
+    ...(post.image && { image: absoluteUrl(post.image) }),
+    ...(post.publishedAt && { datePublished: post.publishedAt }),
+    dateModified: post.updatedAt,
+    author: { '@id': `${site.url}/#organization` },
+    publisher: { '@id': `${site.url}/#organization` },
+  }
+}
+
 /** BreadcrumbList structured data, from the home page down to the current page. */
 export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
   return {

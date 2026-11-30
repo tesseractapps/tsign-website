@@ -256,4 +256,9 @@ export const defaultSeo: GlobalData<Seo> = {
     description:
       'Try T sign free for 7 days. Choose Individual or Business, set up your account and experience the core signing workflow before paid access begins.',
   },
+  blog: {
+    title: 'Blog',
+    description:
+      'Practical guides to electronic signatures, signing order and document workflows from the T sign team.',
+  },
 }

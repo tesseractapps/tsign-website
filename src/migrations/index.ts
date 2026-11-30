@@ -7,6 +7,8 @@ import * as migration_20261104_132255_salesforce_log from './20261104_132255_sal
 import * as migration_20261111_062323_billing_emails from './20261111_062323_billing_emails';
 import * as migration_20261112_081121_trial_ended_email from './20261112_081121_trial_ended_email';
 import * as migration_20261113_155829_footer_instagram from './20261113_155829_footer_instagram';
+import * as migration_20261129_181002_pages_as_written from './20261129_181002_pages_as_written';
+import * as migration_20261129_190612_blog_posts from './20261129_190612_blog_posts';
 
 export const migrations = [
   {
@@ -52,6 +54,16 @@ export const migrations = [
   {
     up: migration_20261113_155829_footer_instagram.up,
     down: migration_20261113_155829_footer_instagram.down,
-    name: '20261113_155829_footer_instagram'
+    name: '20261113_155829_footer_instagram',
+  },
+  {
+    up: migration_20261129_181002_pages_as_written.up,
+    down: migration_20261129_181002_pages_as_written.down,
+    name: '20261129_181002_pages_as_written',
+  },
+  {
+    up: migration_20261129_190612_blog_posts.up,
+    down: migration_20261129_190612_blog_posts.down,
+    name: '20261129_190612_blog_posts'
   },
 ];

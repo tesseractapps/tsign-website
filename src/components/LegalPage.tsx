@@ -1,39 +1,16 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { OnThisPage } from '@/components/OnThisPage'
 import { RichText } from '@/components/RichText'
 import { PageHero } from '@/components/ui/PageHero'
 import { getPageBySlug, currencyFromParams } from '@/lib/payload'
+import { asState, sectionsOf, type LexicalNode } from '@/lib/rich-text-sections'
 import { pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ currency: string }> }
 
-/** The parts of Lexical's serialized nodes this page reads. */
-type LexicalNode = {
-  type: string
-  tag?: string
-  text?: string
-  format?: number | string
-  children?: LexicalNode[]
-  [key: string]: unknown
-}
-
 const IS_BOLD = 1
-
-const textOf = (node: LexicalNode): string =>
-  node.text ?? (node.children ?? []).map(textOf).join('')
-
-const slugify = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/&/g, 'and')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-
-/** Wraps nodes back into an editor state, so each piece renders with the normal rich text. */
-const asState = (children: LexicalNode[]) => ({
-  root: { type: 'root', format: '', indent: 0, version: 1, direction: 'ltr', children },
-})
 
 /** A paragraph that opens with bold words ending in a colon ("Free trial:") is a key term. */
 const isKeyTerm = (node: LexicalNode) => {
@@ -45,30 +22,6 @@ const isKeyTerm = (node: LexicalNode) => {
     (first.format & IS_BOLD) === IS_BOLD &&
     /:\s*$/.test(first.text ?? '')
   )
-}
-
-type Section = { id: string; title: string; body: LexicalNode[] }
-
-/** Splits the content at each Heading 2: the sections and "On this page" come from them. */
-function sectionsOf(content: unknown): { lead: LexicalNode[]; sections: Section[] } {
-  const nodes = ((content as { root?: LexicalNode } | null)?.root?.children ?? []) as LexicalNode[]
-  const lead: LexicalNode[] = []
-  const sections: Section[] = []
-  const used = new Set<string>()
-  for (const node of nodes) {
-    if (node.type === 'heading' && node.tag === 'h2') {
-      // Numbers are added by the page, so a typed "1." is dropped.
-      const title = textOf(node)
-        .replace(/^\s*\d+[.)]?\s+/, '')
-        .trim()
-      let id = slugify(title) || `section-${sections.length + 1}`
-      while (used.has(id)) id += '-2'
-      used.add(id)
-      sections.push({ id, title, body: [] })
-    } else if (sections.length) sections.at(-1)!.body.push(node)
-    else lead.push(node)
-  }
-  return { lead, sections }
 }
 
 const baseClasses =
@@ -137,7 +90,8 @@ export function legalPage(slug: string) {
     const page = await getPageBySlug(slug)
     if (!page) notFound()
 
-    const { lead, sections } = sectionsOf(page.content)
+    const asWritten = Boolean(page.asWritten)
+    const { lead, sections } = sectionsOf(page.content, asWritten)
     // Legal dates read the Australian way ("3 November 2026") wherever the visitor is.
     const date = new Intl.DateTimeFormat('en-AU', {
       day: 'numeric',
@@ -149,39 +103,23 @@ export function legalPage(slug: string) {
     return (
       <>
         <PageHero as="header" align="center" label="Legal" title={page.title}>
-          <p className="mt-5 text-sm text-white/55">
-            Effective date: {date}
-            {page.appliesTo && (
-              <>
-                {' '}
-                <span aria-hidden>·</span> Applies to: {page.appliesTo}
-              </>
-            )}
-          </p>
+          {/* A document shown as written carries its own dates in its text. */}
+          {!asWritten && (
+            <p className="mt-5 text-sm text-white/55">
+              Effective date: {date}
+              {page.appliesTo && (
+                <>
+                  {' '}
+                  <span aria-hidden>·</span> Applies to: {page.appliesTo}
+                </>
+              )}
+            </p>
+          )}
         </PageHero>
 
         <div className="container-x max-w-6xl py-12 md:py-18 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start lg:gap-14">
           {sections.length > 1 && (
-            <nav
-              aria-label="On this page"
-              className="sticky top-24 hidden max-h-[calc(100vh-7rem)] overflow-y-auto lg:block"
-            >
-              <p className="mb-3 text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">
-                On this page
-              </p>
-              <ol className="space-y-0.5">
-                {sections.map((section) => (
-                  <li key={section.id}>
-                    <a
-                      href={`#${section.id}`}
-                      className="block rounded-lg px-2.5 py-1.5 text-[13px] leading-snug text-muted transition-colors hover:bg-primary-50 hover:text-primary"
-                    >
-                      {section.title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
+            <OnThisPage items={sections.map(({ id, title }) => ({ id, title }))} />
           )}
 
           <article className="min-w-0 lg:col-start-2">
@@ -213,9 +151,11 @@ export function legalPage(slug: string) {
                   id={`${section.id}-heading`}
                   className="mb-4 flex items-center gap-2.5 text-xl font-semibold text-navy"
                 >
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-xs font-semibold text-primary tabular-nums">
-                    {i + 1}
-                  </span>
+                  {!asWritten && (
+                    <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-xs font-semibold text-primary tabular-nums">
+                      {i + 1}
+                    </span>
+                  )}
                   {section.title}
                 </h2>
                 <SectionBody nodes={section.body} />
