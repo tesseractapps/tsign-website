@@ -21,6 +21,7 @@ import {
   globalFields,
   isRef,
   mapRefs,
+  withoutRowIds,
   MEDIA_DIR,
   SNAPSHOT_COLLECTIONS,
   SNAPSHOT_FILE,
@@ -94,7 +95,8 @@ for (const { slug, key } of SNAPSHOT_COLLECTIONS) {
   for (const doc of snapshot.collections[slug]) {
     const value = String(doc[key])
     unresolved = false
-    const data = mapRefs(payload, fields, doc, toId)
+    // New row ids, so rows can't collide with another document's (see `withoutRowIds`).
+    const data = withoutRowIds(payload, fields, mapRefs(payload, fields, doc, toId))
     const existing = ids.get(slug)!.get(value)
     let id = existing
 
@@ -144,7 +146,8 @@ for (const { slug, key } of SNAPSHOT_COLLECTIONS) {
 
 for (const { slug, id, doc } of retry) {
   unresolved = false
-  const data = mapRefs(payload, collectionFields(payload, slug), doc, toId)
+  const fields = collectionFields(payload, slug)
+  const data = withoutRowIds(payload, fields, mapRefs(payload, fields, doc, toId))
   await payload.update({ collection: slug, id, data: data as never, overrideAccess: true, context })
   if (unresolved)
     payload.logger.warn(`${slug} ${id}: some links point to documents that aren't in the snapshot`)

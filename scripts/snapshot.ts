@@ -166,6 +166,63 @@ export function mapRefs(
   return out
 }
 
+/**
+ * Drops the `id` of every array row and block in `data` (rich text is left alone), so Payload gives
+ * them new ones. Row ids are only unique per database table, and a snapshot's rows can carry ids
+ * that another document already holds in the target database, e.g. a page renamed in the CMS
+ * (`terms` → `terms-old`) arrives as a new document with the old page's row ids. Nothing links
+ * to row ids, so new ones are safe.
+ */
+export function withoutRowIds(
+  payload: Payload,
+  fields: Field[],
+  data: Record<string, unknown>,
+): Record<string, unknown> {
+  const out = { ...data }
+  for (const field of fields) {
+    if (
+      field.type === 'row' ||
+      field.type === 'collapsible' ||
+      (field.type === 'group' && !('name' in field && field.name))
+    ) {
+      Object.assign(out, withoutRowIds(payload, field.fields, out))
+      continue
+    }
+    if (field.type === 'tabs') {
+      for (const tab of field.tabs) {
+        if ('name' in tab && tab.name) {
+          const value = out[tab.name]
+          if (value && typeof value === 'object') {
+            out[tab.name] = withoutRowIds(payload, tab.fields, value as Record<string, unknown>)
+          }
+        } else {
+          Object.assign(out, withoutRowIds(payload, tab.fields, out))
+        }
+      }
+      continue
+    }
+    if (!('name' in field) || !field.name || !(field.name in out)) continue
+    const value = out[field.name]
+    if (value === null || value === undefined) continue
+
+    if (field.type === 'group') {
+      out[field.name] = withoutRowIds(payload, field.fields, value as Record<string, unknown>)
+    } else if (field.type === 'array' && Array.isArray(value)) {
+      out[field.name] = (value as Record<string, unknown>[]).map(({ id: _id, ...row }) =>
+        withoutRowIds(payload, field.fields, row),
+      )
+    } else if (field.type === 'blocks' && Array.isArray(value)) {
+      out[field.name] = (value as Record<string, unknown>[]).map(({ id: _id, ...row }) => {
+        const block =
+          field.blocks.find((b) => b.slug === row.blockType) ??
+          payload.config.blocks?.find((b) => b.slug === row.blockType)
+        return block ? withoutRowIds(payload, block.fields, row) : row
+      })
+    }
+  }
+  return out
+}
+
 export const collectionFields = (payload: Payload, slug: string) =>
   payload.collections[slug as SnapshotSlug].config.fields
 
