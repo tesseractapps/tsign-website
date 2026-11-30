@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-30T09:22:47.100Z",
+  "exportedAt": "2026-11-30T13:09:33.308Z",
   "collections": {
     "media": [
       {
@@ -9025,7 +9025,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "DOCUMENT 1 OF 7 | PRINCIPAL COMMERCIAL AGREEMENT",
+                    "text": "PRINCIPAL COMMERCIAL AGREEMENT",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -9035,7 +9035,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -9123,7 +9123,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "table",
@@ -10407,6 +10407,10 @@
                     "direction": "ltr"
                   }
                 ],
+                "colWidths": [
+                  92,
+                  92
+                ],
                 "direction": "ltr"
               },
               {
@@ -10436,7 +10440,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -10484,7 +10488,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -10513,7 +10517,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -10542,7 +10546,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -10723,7 +10727,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -10771,7 +10775,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -10800,7 +10804,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -10829,7 +10833,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -10858,7 +10862,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -10906,7 +10910,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -10935,7 +10939,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -10964,7 +10968,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -10993,7 +10997,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -11041,7 +11045,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11070,7 +11074,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11099,7 +11103,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11128,7 +11132,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11157,7 +11161,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -11205,7 +11209,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11234,7 +11238,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11263,7 +11267,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11292,7 +11296,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -11340,7 +11344,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11369,7 +11373,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -11417,7 +11421,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11446,7 +11450,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11475,7 +11479,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11656,7 +11660,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -11704,7 +11708,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11733,7 +11737,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11762,7 +11766,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -11810,7 +11814,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11839,7 +11843,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11868,7 +11872,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -11916,7 +11920,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11945,7 +11949,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -11974,7 +11978,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12003,7 +12007,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -12051,7 +12055,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12080,7 +12084,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12109,7 +12113,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12138,7 +12142,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12157,7 +12161,38 @@
                   },
                   {
                     "mode": "normal",
-                    "text": " Notices to Tesseractapps must be sent to its registered office in Hyderabad, India, with an electronic copy to legal@tsignapp.com. Notices to Customer will be sent to the primary email address registered for Customer's Account.",
+                    "text": " Notices to Tesseractapps must be sent to its registered office in Hyderabad, India, with an electronic copy to ",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "autolink",
+                    "fields": {
+                      "url": "mailto:legal@tsignapp.com",
+                      "linkType": "custom"
+                    },
+                    "format": "",
+                    "indent": 0,
+                    "version": 2,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "legal@tsignapp.com",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": null
+                  },
+                  {
+                    "mode": "normal",
+                    "text": ". Notices to Customer will be sent to the primary email address registered for Customer's Account.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -12167,7 +12202,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12196,7 +12231,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               }
             ],
             "direction": "ltr"
@@ -12234,7 +12269,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "DOCUMENT 2 OF 7 | DATA PROTECTION & SECURITY ADDENDUM",
+                    "text": "DATA PROTECTION & SECURITY ADDENDUM",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -12244,7 +12279,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12332,7 +12367,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12361,7 +12396,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12390,7 +12425,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12419,7 +12454,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12448,7 +12483,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -12496,7 +12531,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12525,7 +12560,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12554,7 +12589,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -12602,7 +12637,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12631,7 +12666,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -12679,7 +12714,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12708,7 +12743,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -12756,7 +12791,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12785,7 +12820,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12814,7 +12849,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -12862,7 +12897,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12891,7 +12926,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12920,7 +12955,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -12968,7 +13003,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -12997,7 +13032,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -13016,7 +13051,38 @@
                   },
                   {
                     "mode": "normal",
-                    "text": " Controller may export signed PDFs and Completion Certificates at any time during the Subscription Term. Following termination or expiration of the Agreement (plus any applicable post-termination export grace period), Processor will permanently delete all Customer Personal Data within thirty (30) days, except to the extent Applicable Data Protection Law requires continued storage. During an active Subscription Term or an applicable post-termination export grace period (and, where technically enabled, in a read-only or payment-restricted grace state prior to permanent deletion), Controller may export available signed PDFs and Completion Certificates via the platform interface or by written request to privacy@tsignapp.com. Once permanent deletion begins following expiration of any grace period, data recovery from production systems is no longer guaranteed.",
+                    "text": " Controller may export signed PDFs and Completion Certificates at any time during the Subscription Term. Following termination or expiration of the Agreement (plus any applicable post-termination export grace period), Processor will permanently delete all Customer Personal Data within thirty (30) days, except to the extent Applicable Data Protection Law requires continued storage. During an active Subscription Term or an applicable post-termination export grace period (and, where technically enabled, in a read-only or payment-restricted grace state prior to permanent deletion), Controller may export available signed PDFs and Completion Certificates via the platform interface or by written request to ",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "autolink",
+                    "fields": {
+                      "url": "mailto:privacy@tsignapp.com",
+                      "linkType": "custom"
+                    },
+                    "format": "",
+                    "indent": 0,
+                    "version": 2,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "privacy@tsignapp.com",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": null
+                  },
+                  {
+                    "mode": "normal",
+                    "text": ". Once permanent deletion begins following expiration of any grace period, data recovery from production systems is no longer guaranteed.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -13026,7 +13092,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -13429,6 +13495,10 @@
                     "direction": "ltr"
                   }
                 ],
+                "colWidths": [
+                  92,
+                  92
+                ],
                 "direction": "ltr"
               },
               {
@@ -13628,7 +13698,8 @@
                   }
                 ],
                 "listType": "bullet",
-                "direction": "ltr"
+                "direction": "ltr",
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -14220,6 +14291,12 @@
                     "direction": "ltr"
                   }
                 ],
+                "colWidths": [
+                  92,
+                  92,
+                  92,
+                  92
+                ],
                 "direction": "ltr"
               }
             ],
@@ -14258,7 +14335,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "DOCUMENT 3 OF 7 | TRANSPARENCY & PRIVACY COMPLIANCE",
+                    "text": "TRANSPARENCY & PRIVACY COMPLIANCE",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -14268,7 +14345,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -14336,7 +14413,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -14365,7 +14442,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -14413,7 +14490,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -14442,7 +14519,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -14471,7 +14548,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -14614,7 +14691,8 @@
                   }
                 ],
                 "listType": "bullet",
-                "direction": "ltr"
+                "direction": "ltr",
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -14662,7 +14740,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -14691,7 +14769,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -14720,7 +14798,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -14768,7 +14846,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -14797,7 +14875,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -14816,7 +14894,100 @@
                   },
                   {
                     "mode": "normal",
-                    "text": " Depending on your jurisdiction-including under India's Digital Personal Data Protection Act, 2023 (right to access, correction, erasure, grievance redressal, and nomination), Australia's Privacy Act 1988 (APPs), Singapore's PDPA, Canada's PIPEDA, and US state privacy laws-you may request access to, correction of, or deletion of your personal information. Account Holders may contact our Privacy Officer / Grievance Officer at privacy@tsignapp.com or by mail at 8-2-293/82/A/787/1/4F/1, JK Business Centre, Osmannagar, Hyderabad, Telangana 500036, India. External Signers wishing to exercise rights over a document sent by a Customer should contact that sending Organisation directly. India DPDP Act Consent & Grievance Redressal: Where India's Digital Personal Data Protection Act, 2023 applies, you may withdraw consent previously given to Tesseractapps (as Data Fiduciary) by contacting privacy@tsignapp.com or using available Account controls; withdrawal of consent does not affect the lawfulness of processing carried out prior to withdrawal or processing required under applicable law, though it may limit or end access to certain features or your Account. Unresolved privacy or data-protection grievances may be escalated to our designated Grievance Officer at privacy@tsignapp.com or at our Hyderabad registered office address above.",
+                    "text": " Depending on your jurisdiction-including under India's Digital Personal Data Protection Act, 2023 (right to access, correction, erasure, grievance redressal, and nomination), Australia's Privacy Act 1988 (APPs), Singapore's PDPA, Canada's PIPEDA, and US state privacy laws-you may request access to, correction of, or deletion of your personal information. Account Holders may contact our Privacy Officer / Grievance Officer at ",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "autolink",
+                    "fields": {
+                      "url": "mailto:privacy@tsignapp.com",
+                      "linkType": "custom"
+                    },
+                    "format": "",
+                    "indent": 0,
+                    "version": 2,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "privacy@tsignapp.com",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": null
+                  },
+                  {
+                    "mode": "normal",
+                    "text": " or by mail at 8-2-293/82/A/787/1/4F/1, JK Business Centre, Osmannagar, Hyderabad, Telangana 500036, India. External Signers wishing to exercise rights over a document sent by a Customer should contact that sending Organisation directly. India DPDP Act Consent & Grievance Redressal: Where India's Digital Personal Data Protection Act, 2023 applies, you may withdraw consent previously given to Tesseractapps (as Data Fiduciary) by contacting ",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "autolink",
+                    "fields": {
+                      "url": "mailto:privacy@tsignapp.com",
+                      "linkType": "custom"
+                    },
+                    "format": "",
+                    "indent": 0,
+                    "version": 2,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "privacy@tsignapp.com",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": null
+                  },
+                  {
+                    "mode": "normal",
+                    "text": " or using available Account controls; withdrawal of consent does not affect the lawfulness of processing carried out prior to withdrawal or processing required under applicable law, though it may limit or end access to certain features or your Account. Unresolved privacy or data-protection grievances may be escalated to our designated Grievance Officer at ",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "autolink",
+                    "fields": {
+                      "url": "mailto:privacy@tsignapp.com",
+                      "linkType": "custom"
+                    },
+                    "format": "",
+                    "indent": 0,
+                    "version": 2,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "privacy@tsignapp.com",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": null
+                  },
+                  {
+                    "mode": "normal",
+                    "text": " or at our Hyderabad registered office address above.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -14826,7 +14997,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               }
             ],
             "direction": "ltr"
@@ -14864,7 +15035,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "DOCUMENT 4 OF 7 | ELECTRONIC EXECUTION & PLATFORM GOVERNANCE",
+                    "text": "ELECTRONIC EXECUTION & PLATFORM GOVERNANCE",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -14874,7 +15045,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -14942,7 +15113,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -14961,7 +15132,38 @@
                   },
                   {
                     "mode": "normal",
-                    "text": " T sign facilitates simple electronic signatures (SES). External Signers do not need a T sign account. Each Signer receives a personal email from info@tsignapp.com containing a unique signing URL secured by a random 256-bit (64-character) token that expires after fourteen (14) days (checked against server UTC time) and is permanently deactivated once that Signer submits their signature. Signers apply signatures by typing their name into a selected signature style, drawing with a mouse/touchscreen, or uploading a signature image.",
+                    "text": " T sign facilitates simple electronic signatures (SES). External Signers do not need a T sign account. Each Signer receives a personal email from ",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "autolink",
+                    "fields": {
+                      "url": "mailto:info@tsignapp.com",
+                      "linkType": "custom"
+                    },
+                    "format": "",
+                    "indent": 0,
+                    "version": 2,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "info@tsignapp.com",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": null
+                  },
+                  {
+                    "mode": "normal",
+                    "text": " containing a unique signing URL secured by a random 256-bit (64-character) token that expires after fourteen (14) days (checked against server UTC time) and is permanently deactivated once that Signer submits their signature. Signers apply signatures by typing their name into a selected signature style, drawing with a mouse/touchscreen, or uploading a signature image.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -14971,7 +15173,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -15000,7 +15202,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -15029,7 +15231,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -15048,7 +15250,38 @@
                   },
                   {
                     "mode": "normal",
-                    "text": " To access, sign, and retain electronic documents via T sign, you need: (a) a computer or mobile device with internet access; (b) a modern web browser supporting HTTPS/TLS and JavaScript; (c) a valid email account capable of receiving emails from info@tsignapp.com; and (d) PDF reader software and sufficient storage space to save downloaded PDFs.",
+                    "text": " To access, sign, and retain electronic documents via T sign, you need: (a) a computer or mobile device with internet access; (b) a modern web browser supporting HTTPS/TLS and JavaScript; (c) a valid email account capable of receiving emails from ",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "autolink",
+                    "fields": {
+                      "url": "mailto:info@tsignapp.com",
+                      "linkType": "custom"
+                    },
+                    "format": "",
+                    "indent": 0,
+                    "version": 2,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "info@tsignapp.com",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": null
+                  },
+                  {
+                    "mode": "normal",
+                    "text": "; and (d) PDF reader software and sufficient storage space to save downloaded PDFs.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -15058,7 +15291,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -15106,7 +15339,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -15287,7 +15520,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -15316,7 +15549,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               }
             ],
             "direction": "ltr"
@@ -15354,7 +15587,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "DOCUMENT 5 OF 7 | PUBLIC WEB & COOKIE GOVERNANCE",
+                    "text": "PUBLIC WEB & COOKIE GOVERNANCE",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -15364,7 +15597,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -15422,7 +15655,38 @@
                   },
                   {
                     "mode": "normal",
-                    "text": " These Website Terms of Use (\"Website Terms\") govern your access to and use of the public marketing website located at https://www.tsignapp.com (the \"Site\"), operated by Tesseractapps Innovations Private Limited (CIN: U62013TS2023PTC179266), having its registered office at 8-2-293/82/A/787/1/4F/1, JK Business Centre, Osmannagar, Hyderabad, Saidabad, Telangana 500036, India (\"Tesseractapps\", \"we\", \"us\", or \"our\"). By browsing the Site or submitting an inquiry through our Contact Us form, you agree to these Website Terms. Access to and use of the T sign SaaS application is governed separately by our Master SaaS Terms of Service (Document 1).",
+                    "text": " These Website Terms of Use (\"Website Terms\") govern your access to and use of the public marketing website located at ",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "autolink",
+                    "fields": {
+                      "url": "https://www.tsignapp.com",
+                      "linkType": "custom"
+                    },
+                    "format": "",
+                    "indent": 0,
+                    "version": 2,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "https://www.tsignapp.com",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": null
+                  },
+                  {
+                    "mode": "normal",
+                    "text": " (the \"Site\"), operated by Tesseractapps Innovations Private Limited (CIN: U62013TS2023PTC179266), having its registered office at 8-2-293/82/A/787/1/4F/1, JK Business Centre, Osmannagar, Hyderabad, Saidabad, Telangana 500036, India (\"Tesseractapps\", \"we\", \"us\", or \"our\"). By browsing the Site or submitting an inquiry through our Contact Us form, you agree to these Website Terms. Access to and use of the T sign SaaS application is governed separately by our Master SaaS Terms of Service (Document 1).",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -15432,7 +15696,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -15517,7 +15781,38 @@
                   },
                   {
                     "mode": "normal",
-                    "text": " If you believe any content or material hosted on the Site or routed through T sign infringes your copyright or intellectual property rights, please send a written notice to legal@tsignapp.com containing: (a) your name, physical/mailing address, email, and telephone number; (b) identification of the copyrighted work or intellectual property right claimed to be infringed; (c) identification of the allegedly infringing material and sufficient information for us to locate it; (d) a statement that you have a good-faith belief that the disputed use is not authorized by the rights owner, its agent, or the law; and (e) a statement, made under penalty of perjury where applicable, that the information in your notice is accurate and that you are the rights owner or authorized to act on the owner's behalf.",
+                    "text": " If you believe any content or material hosted on the Site or routed through T sign infringes your copyright or intellectual property rights, please send a written notice to ",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "autolink",
+                    "fields": {
+                      "url": "mailto:legal@tsignapp.com",
+                      "linkType": "custom"
+                    },
+                    "format": "",
+                    "indent": 0,
+                    "version": 2,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "legal@tsignapp.com",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": null
+                  },
+                  {
+                    "mode": "normal",
+                    "text": " containing: (a) your name, physical/mailing address, email, and telephone number; (b) identification of the copyrighted work or intellectual property right claimed to be infringed; (c) identification of the allegedly infringing material and sufficient information for us to locate it; (d) a statement that you have a good-faith belief that the disputed use is not authorized by the rights owner, its agent, or the law; and (e) a statement, made under penalty of perjury where applicable, that the information in your notice is accurate and that you are the rights owner or authorized to act on the owner's behalf.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -15556,7 +15851,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -15585,7 +15880,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -15614,7 +15909,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -15643,7 +15938,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -15691,7 +15986,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -15720,7 +16015,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "table",
@@ -16161,6 +16456,11 @@
                     "direction": "ltr"
                   }
                 ],
+                "colWidths": [
+                  92,
+                  92,
+                  92
+                ],
                 "direction": "ltr"
               },
               {
@@ -16190,7 +16490,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               }
             ],
             "direction": "ltr"
@@ -16228,7 +16528,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "DOCUMENT 6 OF 7 | B2B ENTERPRISE CONTRACTING",
+                    "text": "B2B ENTERPRISE CONTRACTING",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -16238,7 +16538,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -16248,7 +16548,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Optional Commercial Rider for Negotiated Enterprise Organisation Accounts",
+                    "text": "Commercial Rider for Negotiated Enterprise Organisation Accounts",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -16326,7 +16626,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -16355,7 +16655,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -16384,7 +16684,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -16432,7 +16732,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -16461,7 +16761,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -16509,7 +16809,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -16538,7 +16838,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               }
             ],
             "direction": "ltr"
@@ -16576,7 +16876,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "DOCUMENT 7 OF 7 | SERVICE AVAILABILITY & SUPPORT",
+                    "text": "SERVICE AVAILABILITY & SUPPORT",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -16586,7 +16886,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -16596,7 +16896,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Optional Operational Commitment for Paid / Enterprise Subscriptions",
+                    "text": "Operational Commitment for Paid / Enterprise Subscriptions",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -16654,7 +16954,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -16683,7 +16983,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "tag": "h2",
@@ -16731,7 +17031,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "paragraph",
@@ -16835,7 +17135,38 @@
                   },
                   {
                     "mode": "normal",
-                    "text": " issues caused by Customer's or Signers' internet connectivity, local browsers, firewalls, email spam filters blocking info@tsignapp.com, or misuse of the Services; or",
+                    "text": " issues caused by Customer's or Signers' internet connectivity, local browsers, firewalls, email spam filters blocking ",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "autolink",
+                    "fields": {
+                      "url": "mailto:info@tsignapp.com",
+                      "linkType": "custom"
+                    },
+                    "format": "",
+                    "indent": 0,
+                    "version": 2,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "info@tsignapp.com",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": null
+                  },
+                  {
+                    "mode": "normal",
+                    "text": ", or misuse of the Services; or",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -16931,7 +17262,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               },
               {
                 "type": "table",
@@ -17504,6 +17835,12 @@
                     "direction": "ltr"
                   }
                 ],
+                "colWidths": [
+                  92,
+                  92,
+                  92,
+                  92
+                ],
                 "direction": "ltr"
               },
               {
@@ -17533,7 +17870,7 @@
                 ],
                 "direction": "ltr",
                 "textStyle": "",
-                "textFormat": 0
+                "textFormat": 1
               }
             ],
             "direction": "ltr"
@@ -24616,7 +24953,7 @@
         },
         {
           "id": "6ace719c8107a0f2c33b08f3",
-          "hidden": false,
+          "hidden": true,
           "variant": "plain",
           "heading": "Sign what you need. No document limits.",
           "body": "5 documents? Keep going. 50? Keep going. 500? Keep going.",
@@ -24635,7 +24972,7 @@
         },
         {
           "id": "6ace719c8107a0f2c33b08fb",
-          "hidden": false,
+          "hidden": true,
           "logosHeading": "Trusted by teams across industries.",
           "badgesHeading": null,
           "badgesIntro": null,
