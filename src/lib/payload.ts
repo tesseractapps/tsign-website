@@ -220,11 +220,36 @@ export const getIndustries = cache(async () => {
 /**
  * Paths of hidden (draft) pages, product pages and industries, so menus can leave out links to them.
  */
+/** A shown blog post, with its cover image. */
+export const getPost = cache(async (slug: string) => {
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'posts',
+    where: { slug: { equals: slug }, ...shown },
+    limit: 1,
+    depth: 1,
+  })
+  return docs[0] ?? null
+})
+
+/** Shown blog posts, newest first. */
+export const getPosts = cache(async () => {
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'posts',
+    where: shown,
+    sort: '-publishedAt',
+    limit: 200,
+    depth: 1,
+  })
+  return docs
+})
+
 export const getHiddenPaths = cache(async (): Promise<Set<string>> => {
   const payload = await getPayloadClient()
   const hidden: Where = { hidden: { equals: true } }
-  const [pages, products, industries] = await Promise.all(
-    (['pages', 'product-pages', 'industries'] as const).map((collection) =>
+  const [pages, products, industries, posts] = await Promise.all(
+    (['pages', 'product-pages', 'industries', 'posts'] as const).map((collection) =>
       payload.find({
         collection,
         where: hidden,
@@ -239,6 +264,9 @@ export const getHiddenPaths = cache(async (): Promise<Set<string>> => {
     ...pages.docs.map((doc) => `/${doc.slug}`),
     ...products.docs.map((doc) => `/${doc.slug}`),
     ...industries.docs.map((doc) => `/industries/${doc.slug}`),
+    ...posts.docs.map((doc) => `/blog/${doc.slug}`),
+    // The blog itself is hidden until a post is shown.
+    ...((await getPosts()).length ? [] : ['/blog']),
   ])
 })
 

@@ -97,6 +97,7 @@ export const Seo: GlobalConfig = {
             pageMeta('contact', 'Contact'),
             pageMeta('industries', 'Industries'),
             pageMeta('startTrial', 'Start Free Trial'),
+            pageMeta('blog', 'Blog'),
           ],
         },
       ],

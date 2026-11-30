@@ -1,6 +1,14 @@
 import type { MetadataRoute } from 'next'
 
-import { getHomePage, getIndustries, getPages, getPlans, getProductPages, getSeo } from '@/lib/payload'
+import {
+  getHomePage,
+  getIndustries,
+  getPages,
+  getPlans,
+  getPosts,
+  getProductPages,
+  getSeo,
+} from '@/lib/payload'
 import { site } from '@/lib/site'
 
 export const revalidate = 3600
@@ -10,13 +18,14 @@ const latest = (...dates: (string | null | undefined)[]) =>
 
 /** Public pages, with last-modified dates from the CMS. Skips hidden (draft) pages and anything marked "Hide from search engines". */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [seo, home, plans, pages, products, industries] = await Promise.all([
+  const [seo, home, plans, pages, products, industries, posts] = await Promise.all([
     getSeo(),
     getHomePage(),
     getPlans(),
     getPages(),
     getProductPages(),
     getIndustries(),
+    getPosts(),
   ])
   if (seo.allowIndexing === false) return []
 
@@ -49,6 +58,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url('/start-free-trial'), lastModified: latest(seo.updatedAt, ...plans.map((p) => p.updatedAt)), changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: url('/pricing'), lastModified: latest(seo.updatedAt, ...plans.map((p) => p.updatedAt)), changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: url('/contact'), lastModified: seo.updatedAt ?? undefined, changeFrequency: 'monthly' as const, priority: 0.5 },
+    // The blog exists once a post is shown.
+    ...(posts.length
+      ? [{ url: url('/blog'), lastModified: latest(seo.updatedAt, ...posts.map((p) => p.updatedAt)), changeFrequency: 'weekly' as const, priority: 0.6 }]
+      : []),
+    ...posts
+      .filter((post) => post.slug && !post.meta?.noindex)
+      .map((post) => ({ url: url(`/blog/${post.slug}`), lastModified: post.updatedAt, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...pages
       .filter((page) => page.slug && !page.meta?.noindex)
       .map((page) => ({ url: url(`/${page.slug}`), lastModified: page.updatedAt, changeFrequency: 'yearly' as const, priority: 0.2 })),
