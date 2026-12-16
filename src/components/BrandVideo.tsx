@@ -1,17 +1,13 @@
 'use client'
 
-import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
-import { cn } from '@/lib/cn'
+import { VideoFrame } from '@/components/VideoFrame'
 
 /** The T sign intro film (1280×718, H.264 with sound, about 1.9 MB). */
 const SRC = '/assets/video/tsign-intro.mp4'
 /** Its "signed ✓" frame, shown until it plays and to visitors who prefer reduced motion. */
 const POSTER = '/assets/video/tsign-intro-poster.webp'
-
-const control =
-  'flex size-10 items-center justify-center rounded-full border border-white/70 bg-white/75 text-navy shadow-card backdrop-blur-md transition-colors hover:bg-white'
 
 /** Enough intersection steps to notice the moment the whole video comes into view. */
 const THRESHOLDS = Array.from({ length: 51 }, (_, i) => i / 50)
@@ -85,50 +81,28 @@ export function BrandVideo({ className }: { className?: string }) {
   }
 
   return (
-    <div className={cn('card-glass relative mx-auto w-full max-w-5xl p-2 sm:p-3', className)}>
-      <div className="relative overflow-hidden rounded-[14px] bg-primary-50">
-        <video
-          ref={ref}
-          className="block aspect-[1280/718] w-full object-cover"
-          poster={POSTER}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
-          aria-label="T sign intro: one mascot struggles with a giant pen while the other signs in seconds with T sign."
-        >
-          <source src={SRC} type="video/mp4" />
-        </video>
-        <div className="absolute right-3 bottom-3 flex gap-2 sm:right-4 sm:bottom-4">
-          <button
-            type="button"
-            onClick={toggleSound}
-            className={control}
-            aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-          >
-            {muted ? (
-              <VolumeX className="size-[18px]" aria-hidden />
-            ) : (
-              <Volume2 className="size-[18px]" aria-hidden />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={togglePlay}
-            className={control}
-            aria-label={playing ? 'Pause video' : 'Play video'}
-          >
-            {playing ? (
-              <Pause className="size-[18px]" aria-hidden />
-            ) : (
-              <Play className="size-[18px] translate-x-px" aria-hidden />
-            )}
-          </button>
-        </div>
-      </div>
-    </div>
+    <VideoFrame
+      playing={playing}
+      muted={muted}
+      onTogglePlay={togglePlay}
+      onToggleSound={toggleSound}
+      className={className}
+    >
+      <video
+        ref={ref}
+        className="block aspect-[1280/718] w-full object-cover"
+        poster={POSTER}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
+        aria-label="T sign intro: one mascot struggles with a giant pen while the other signs in seconds with T sign."
+      >
+        <source src={SRC} type="video/mp4" />
+      </video>
+    </VideoFrame>
   )
 }

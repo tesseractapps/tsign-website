@@ -8,6 +8,7 @@ import { PricingTable } from '@/components/pricing/PricingTable'
 import { CurrencyNote } from '@/components/pricing/CurrencyNote'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
+import { YouTubeVideo } from '@/components/YouTubeVideo'
 import { currencyName } from '@/lib/currencies'
 import { currencyFromParams, getPlans, getSeo, getSignupCountries } from '@/lib/payload'
 import { faqJsonLd, pageMetadata, productJsonLd } from '@/lib/seo'
@@ -130,6 +131,13 @@ export default async function PricingPage({ params }: { params: Promise<{ curren
               CMS.
             </p>
           )}
+          <Reveal className="mt-14 md:mt-16">
+            <YouTubeVideo
+              url="https://www.youtube.com/watch?v=5x3yEkBYFmo"
+              title="Meet T sign: smarter, faster and secure electronic signatures"
+              poster="/assets/video/meet-tsign-poster.webp"
+            />
+          </Reveal>
         </div>
       </section>
 
